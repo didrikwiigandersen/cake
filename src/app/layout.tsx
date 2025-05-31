@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 // Importing fonts from fonts.ts
-import { geistSans, geistMono, rubik } from '@/app/ui/fonts';
+import { geistSans, geistMono, rubik } from '@/lib/fonts';
 
 // import styling at top-level layout.tsx
 import "./globals.css"; 

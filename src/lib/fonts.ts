@@ -15,4 +15,4 @@ const rubik = Rubik({
     subsets: ["latin"],
 });
 
-export { geistSans, geistMono, rubik };
+export { geistSans, geistMono, rubik }; 

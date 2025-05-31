@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 
 // Importing fonts from fonts.ts
-import { geistSans, geistMono, rubik } from '@/lib/fonts';
+import { rubik } from '@/lib/fonts';
+import { GeistSans } from 'geist/font/sans';
+import { GeistMono } from 'geist/font/mono';
 
 // import styling at top-level layout.tsx
 import "./globals.css"; 
@@ -20,7 +22,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${rubik.variable} antialiased`}
+        className={`${GeistSans.variable} ${GeistMono.variable} ${rubik.variable} antialiased`}
       >
         {children}
       </body>

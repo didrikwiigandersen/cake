@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 
 export default function LoginForm({
   className,
@@ -12,48 +13,49 @@ export default function LoginForm({
     <div className={cn("flex flex-col gap-6", className)} {...props}>
       <Card>
         <CardHeader>
-          <CardTitle>Login to your account</CardTitle>
+          <CardTitle>Log in / sign up</CardTitle>
           <CardDescription>
-            Enter your email below to login to your account
+            Enter your phone number to find or create your Cake account.
           </CardDescription>
         </CardHeader>
         <CardContent>
           <form>
             <div className="flex flex-col gap-6">
               <div className="grid gap-3">
-                <Label htmlFor="email">Email</Label>
+                <Label htmlFor="phone">Phone number</Label>
                 <Input
-                  id="email"
-                  type="email"
-                  placeholder="m@example.com"
+                  id="phone"
+                  type="tel"
+                  placeholder="Enter your phone number"
                   required
                 />
               </div>
               <div className="grid gap-3">
-                <div className="flex items-center">
-                  <Label htmlFor="password">Password</Label>
-                  <a
-                    href="#"
-                    className="ml-auto inline-block text-sm underline-offset-4 hover:underline"
-                  >
-                    Forgot your password?
+                <p className="text-sm text-muted-foreground">
+                  By signing up you accept our{" "}
+                  <a href="#" className="font-bold underline underline-offset-4">
+                    terms of use
+                  </a>{" "}
+                  and{" "}
+                  <a href="#" className="font-bold underline underline-offset-4">
+                    privacy policy
                   </a>
-                </div>
-                <Input id="password" type="password" required />
+                  . We'll text you a code to verify your account (usual rates may apply). For help, go to{" "}
+                  <a href="#" className="font-bold underline underline-offset-4">
+                    cake.com/help
+                  </a>
+                </p>
               </div>
               <div className="flex flex-col gap-3">
                 <Button type="submit" className="w-full">
                   Login
                 </Button>
-                <Button variant="outline" className="w-full">
-                  Login with Google
-                </Button>
               </div>
             </div>
             <div className="mt-4 text-center text-sm">
-              Don&apos;t have an account?{" "}
+              Don&apos;t have your phone?{" "}
               <a href="#" className="underline underline-offset-4">
-                Sign up
+                Sign in with email
               </a>
             </div>
           </form>

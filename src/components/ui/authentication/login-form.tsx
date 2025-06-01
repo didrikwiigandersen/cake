@@ -1,14 +1,17 @@
+"use client"
+
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { PhoneInput } from "@/components/ui/authentication/phone-input"
+import { useState } from "react"
 
 export default function LoginForm({
   className,
   ...props
 }: React.ComponentProps<"div">) {
+  const [phoneNumber, setPhoneNumber] = useState("")
   return (
     <div className={cn("flex flex-col gap-6", className)} {...props}>
       <Card>
@@ -23,10 +26,12 @@ export default function LoginForm({
             <div className="flex flex-col gap-6">
               <div className="grid gap-3">
                 <Label htmlFor="phone">Phone number</Label>
-                <Input
+                <PhoneInput
                   id="phone"
-                  type="tel"
                   placeholder="Enter your phone number"
+                  value={phoneNumber}
+                  onChange={setPhoneNumber}
+                  defaultCountry="US"
                   required
                 />
               </div>
@@ -55,7 +60,7 @@ export default function LoginForm({
             <div className="mt-4 text-center text-sm">
               Don&apos;t have your phone?{" "}
               <a href="#" className="underline underline-offset-4">
-                Sign in with email
+                Log in with email
               </a>
             </div>
           </form>

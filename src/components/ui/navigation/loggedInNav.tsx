@@ -1,10 +1,22 @@
 /* Displayed when user is logged in */
 // Made by Didrik
 
+'use client';
+
 import Link from 'next/link';
 import Image from 'next/image';
+import { usePathname } from 'next/navigation';
+import clsx from 'clsx';
+
+const navLinks = [
+    { name: 'Explore', label: 'Explore', href: '/explore' },
+    { name: 'Feed', label: 'Feed', href: '/feed' },
+    { name: 'Events', label: 'Events', href: '/events' },
+    { name: 'Tickets', label: 'Tickets', href: '/tickets' },
+];
 
 export default function LoggedINNav() {
+    const pathname = usePathname();
     return (
         <nav className="w-full border-b bg-white" aria-label="Navigation bar">
             <div className="container mx-auto flex h-16 items-center justify-between px-4">
@@ -18,13 +30,21 @@ export default function LoggedINNav() {
 
                 {/* Right: Nav links and button */}
                 <div className="flex items-center gap-12" role="navigation">
-                    <Link href="/explore" className="text-sm text-zinc-900 hover:underline">Explore</Link>
-                    <Link href="/feed" className="text-sm text-zinc-900 hover:underline">Feed</Link>
-                    <Link href="/events" className="text-sm text-zinc-900 hover:underline">Events</Link>
-                    <Link href="/tickets" className="text-sm text-zinc-900 hover:underline">Tickets</Link>
+                    {navLinks.map((link) => (
+                        <Link
+                            key={link.name}
+                            href={link.href}
+                            className={clsx(
+                                "text-sm text-zinc-900 hover:underline",
+                                pathname === link.href && "underline"
+                            )}
+                        >
+                            {link.label}
+                        </Link>
+                    ))}
 
                     {/* Profile Section with Image and Name */}
-                    <Link href="/profile" className="bg-muted/50 rounded-lg px-3 py-2 hover:bg-muted/70 transition-colors">
+                    <Link href="/profile" className="bg-muted/50 rounded-lg px-3 py-2 hover:bg-muted/90 transition-colors">
                         <div className="flex items-center gap-2">
                             {/* Profile Image */}
                             <div className="w-6 h-6 rounded-full overflow-hidden flex-shrink-0">
@@ -37,7 +57,7 @@ export default function LoggedINNav() {
                                 />
                             </div>
                             {/* Profile Name */}
-                            <span className="text-sm text-zinc-900">John Doe</span>
+                            <span className="text-sm text-zinc-900">Ferreck Dawn</span>
                         </div>
                     </Link>
                 </div>

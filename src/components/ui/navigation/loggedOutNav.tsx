@@ -1,10 +1,19 @@
 /* Displayed when user is logged out */
 // Made by Didrik
 
+'use client';
+
 import { Button } from "@/components/ui/button";
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import clsx from 'clsx';
+
+const navLinks = [
+    { name: 'Explore', label: 'Explore', href: '/explore' }
+];
 
 export default function LoggedOutNav() {
+    const pathname = usePathname();
     return (
         <nav className="w-full border-b bg-white" aria-label="Navigation bar">
             <div className="container mx-auto flex h-16 items-center justify-between px-4">
@@ -18,9 +27,23 @@ export default function LoggedOutNav() {
 
                 {/* Right: Nav links and button */}
                 <div className="flex items-center gap-12" role="navigation">
-                    <Link href="/explore" className="text-sm text-zinc-900 hover:underline">Explore</Link>
+                    {navLinks.map((link) => (
+                        <Link
+                            key={link.name}
+                            href={link.href}
+                            className={clsx(
+                                "text-sm text-zinc-900 hover:underline",
+                                pathname === link.href && "underline"
+                            )}
+                        >
+                            {link.label}
+                        </Link>
+                    ))}
                     <Button asChild className="h-8 px-4 text-sm">
-                        <Link href="/login">Login</Link>
+                        <Link 
+                        key="Login"
+                        href="/login"
+                        >Login</Link>
                     </Button>
                 </div>
             </div>

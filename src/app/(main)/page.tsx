@@ -20,9 +20,6 @@ const Host = {
 export default function Home() {
   return (
     <>
-    <div>
-      <h1>Home</h1>
-    </div>
     <div className='flex flex-col items-center justify-center m-12'>
       <div className='m-12'>
           <EventCard 

@@ -8,10 +8,6 @@ import { GeistMono } from 'geist/font/mono';
 // import styling at top-level layout.tsx
 import "./globals.css"; 
 
-// Importing components
-import LoggedOutNav from "@/components/ui/navigation/loggedOutNav";
-import LoggedINNav from "@/components/ui/navigation/loggedInNav";
-
 // Defining the metadata
 export const metadata: Metadata = {
   title: "Cake",
@@ -28,7 +24,6 @@ export default function RootLayout({
       <body
         className={`${GeistSans.variable} ${GeistMono.variable} ${rubik.variable} antialiased`}
       >
-        <LoggedOutNav />
         {children}
       </body>
     </html>

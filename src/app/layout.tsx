@@ -28,7 +28,7 @@ export default function RootLayout({
       <body
         className={`${GeistSans.variable} ${GeistMono.variable} ${rubik.variable} antialiased`}
       >
-        <LoggedINNav />
+        <LoggedOutNav />
         {children}
       </body>
     </html>

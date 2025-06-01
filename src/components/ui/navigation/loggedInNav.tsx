@@ -1,0 +1,47 @@
+/* Displayed when user is logged in */
+// Made by Didrik
+
+import Link from 'next/link';
+import Image from 'next/image';
+
+export default function LoggedINNav() {
+    return (
+        <nav className="w-full border-b bg-white" aria-label="Navigation bar">
+            <div className="container mx-auto flex h-16 items-center justify-between px-4">
+                {/* Left: Logo */}
+                <Link 
+                    href="/"
+                    className="text-3xl font-semibold text-zinc-900"
+                    aria-label="Cake home page">
+                        Cake
+                </Link>
+
+                {/* Right: Nav links and button */}
+                <div className="flex items-center gap-12" role="navigation">
+                    <Link href="/explore" className="text-sm text-zinc-900 hover:underline">Explore</Link>
+                    <Link href="/feed" className="text-sm text-zinc-900 hover:underline">Feed</Link>
+                    <Link href="/events" className="text-sm text-zinc-900 hover:underline">Events</Link>
+                    <Link href="/tickets" className="text-sm text-zinc-900 hover:underline">Tickets</Link>
+
+                    {/* Profile Section with Image and Name */}
+                    <Link href="/profile" className="bg-muted/50 rounded-lg px-3 py-2 hover:bg-muted/70 transition-colors">
+                        <div className="flex items-center gap-2">
+                            {/* Profile Image */}
+                            <div className="w-6 h-6 rounded-full overflow-hidden flex-shrink-0">
+                                <Image 
+                                    src="/artist_placeholder.png" 
+                                    alt="Profile picture" 
+                                    width={24} 
+                                    height={24} 
+                                    className="w-full h-full object-cover" 
+                                />
+                            </div>
+                            {/* Profile Name */}
+                            <span className="text-sm text-zinc-900">John Doe</span>
+                        </div>
+                    </Link>
+                </div>
+            </div>
+        </nav>
+    )
+}

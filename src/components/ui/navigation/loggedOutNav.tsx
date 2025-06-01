@@ -7,7 +7,7 @@ import Link from 'next/link';
 export default function LoggedOutNav() {
     return (
         <nav className="w-full border-b bg-white" aria-label="Navigation bar">
-            <div className="container mx-auto flex h-12 items-center justify-between px-4">
+            <div className="container mx-auto flex h-16 items-center justify-between px-4">
                 {/* Left: Logo */}
                 <Link 
                     href="/"

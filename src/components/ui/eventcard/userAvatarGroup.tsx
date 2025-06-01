@@ -14,7 +14,7 @@ export default function UserAvatarGroup({ users, suffix = "" }: UserAvatarGroupP
                     // Single user
                     <div className="w-8 h-8 rounded-full overflow-hidden flex-shrink-0">
                         <Image 
-                            src={users[0].imageUrl} 
+                            src={users[0].profile_imgae_url} 
                             alt={users[0].name} 
                             width={50} 
                             height={50} 
@@ -27,7 +27,7 @@ export default function UserAvatarGroup({ users, suffix = "" }: UserAvatarGroupP
                         {/* First user */}
                         <div className="w-8 h-8 rounded-full overflow-hidden flex-shrink-0 border-2 border-background relative z-10">
                             <Image 
-                                src={users[0].imageUrl} 
+                                src={users[0].profile_imgae_url} 
                                 alt={users[0].name} 
                                 width={50} 
                                 height={50} 
@@ -39,7 +39,7 @@ export default function UserAvatarGroup({ users, suffix = "" }: UserAvatarGroupP
                         {users[1] && (
                             <div className="w-8 h-8 rounded-full overflow-hidden flex-shrink-0 border-2 border-background relative z-20">
                                 <Image 
-                                    src={users[1].imageUrl} 
+                                    src={users[1].profile_imgae_url} 
                                     alt={users[1].name} 
                                     width={50} 
                                     height={50} 
@@ -54,7 +54,7 @@ export default function UserAvatarGroup({ users, suffix = "" }: UserAvatarGroupP
                                 // Exactly 3 users: show third user
                                 <div className="w-8 h-8 rounded-full overflow-hidden flex-shrink-0 border-2 border-background relative z-30">
                                     <Image 
-                                        src={users[2].imageUrl} 
+                                        src={users[2].profile_imgae_url} 
                                         alt={users[2].name} 
                                         width={50} 
                                         height={50} 

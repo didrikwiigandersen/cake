@@ -2,8 +2,10 @@
 
 // must update with more information
 type User = {
+    user_id: string
     name: string
-    imageUrl: string
+    phone: string
+    profile_imgae_url: string
 }
 
 type eventCardProps = {

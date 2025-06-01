@@ -5,7 +5,7 @@ import * as React from "react"
 import { eventCardProps } from "@/lib/types"
 import Image from "next/image"
 import { formatEventDate, formatPriceRange, formatNumber } from "@/lib/utils"
-import { Calendar, Clock, MapPin, Users, Heart, Share2 } from "lucide-react"
+import { Calendar, Clock, MapPin, Users, Heart } from "lucide-react"
 import UserAvatarGroup from "./userAvatarGroup"
 
 export default function EventCard({ 
@@ -24,7 +24,7 @@ export default function EventCard({
     currency
 }: eventCardProps): React.ReactNode {
     // Merge host and links into one array for the host section
-    const hostAndLinks = links ? [host, ...links] : [host]
+    const hostAndLinks = links ? [host, ...links] : [host];
 
     return (
         <div className="max-w-xs">

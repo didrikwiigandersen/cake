@@ -3,10 +3,9 @@
 
 import * as React from "react"
 import Image from "next/image"
-import { User, UserAvatarGroupProps } from "@/lib/types"
+import { UserAvatarGroupProps } from "@/lib/types"
 
 export default function UserAvatarGroup({ users, suffix = "" }: UserAvatarGroupProps): React.ReactNode {
-    if (!users || users.length === 0) return null
     return (
         <div className="flex items-center gap-2 text-muted-foreground">
             {/* User Images */}

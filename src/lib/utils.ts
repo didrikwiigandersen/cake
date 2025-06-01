@@ -1,7 +1,5 @@
 // Utility functions used throughout the app
-// Mostly AI generated
-
-
+// AI generated
 
 import { clsx, type ClassValue } from "clsx"
 import { twMerge } from "tailwind-merge"

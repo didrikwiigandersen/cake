@@ -32,8 +32,10 @@ export default function LoggedOutNav() {
                             key={link.name}
                             href={link.href}
                             className={clsx(
-                                "text-sm text-zinc-900 hover:underline",
-                                pathname === link.href && "underline"
+                                "px-3 py-1.5 text-sm text-zinc-900 transition-all duration-200 ease-in-out rounded-md",
+                                pathname === link.href 
+                                    ? "bg-muted/50" 
+                                    : "hover:bg-muted/90"
                             )}
                         >
                             {link.label}

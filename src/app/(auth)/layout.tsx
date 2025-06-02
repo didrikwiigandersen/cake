@@ -4,6 +4,10 @@ export default function AuthLayout({
   children: React.ReactNode;
 }) {
   return (
-    <>{children}</>
+    <div className="flex justify-center items-center h-screen">
+      <div className="max-w-md">
+        {children}
+      </div>
+    </div>
   );
 } 

@@ -15,9 +15,18 @@ import {
     InputOTPSlot,
   } from "@/components/ui/input-otp"
   
-  export default function VerifyOTP() {
+  interface VerifyOTPProps {
+    value?: string
+    onChange?: (value: string) => void
+  }
+  
+  export default function VerifyOTP({ value, onChange }: VerifyOTPProps) {
     return (
-      <InputOTP maxLength={6}>
+      <InputOTP 
+        maxLength={6} 
+        value={value} 
+        onChange={onChange}
+      >
         <InputOTPGroup>
           <InputOTPSlot index={0} />
           <InputOTPSlot index={1} />

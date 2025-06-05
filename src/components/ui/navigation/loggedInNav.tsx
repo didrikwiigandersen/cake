@@ -46,7 +46,7 @@ export default function LoggedINNav() {
                     ))}
 
                     {/* Profile Section with Image and Name */}
-                    <Link href="/profile" className="bg-muted/50 rounded-lg px-3 py-2 hover:bg-muted/90 transition-colors">
+                    <Link href="/settings" className="bg-muted/50 rounded-lg px-3 py-2 hover:bg-muted/90 transition-colors">
                         <div className="flex items-center gap-2">
                             {/* Profile Image */}
                             <div className="w-6 h-6 rounded-full overflow-hidden flex-shrink-0">

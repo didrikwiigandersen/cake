@@ -1,3 +1,5 @@
+"use client"
+
 /* Explore page */
 import EventCard from "@/components/ui/eventcard/eventCard"
 import ExploreSearch from "@/components/ui/explore/explore-search"
@@ -5,6 +7,7 @@ import FeaturedCard from "@/components/ui/explore/featured-card"
 import FilterButton from "@/components/ui/explore/filter-button"
 import { LocationFilterCombobox } from "@/components/ui/explore/location-filter-combobox"
 import { TypeFilterCombobox } from "@/components/ui/explore/type-filter-combobox"
+import { PriceFilterCombobox } from "@/components/ui/explore/price-filter-combobox"
 
 const Host = {
     name: "Ferreck Dawn",
@@ -12,6 +15,9 @@ const Host = {
     phone: "1234567890",
     profile_imgae_url: "/artist_placeholder.png"
 }
+
+
+
 
 export default function ExplorePage() {
     return (
@@ -23,6 +29,7 @@ export default function ExplorePage() {
             <div className="flex gap-6">
                 <LocationFilterCombobox />
                 <TypeFilterCombobox />
+                <PriceFilterCombobox />
             </div>
 
             <FilterButton />

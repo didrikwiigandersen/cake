@@ -25,23 +25,23 @@ type Status = {
 const locations: Status[] = [
   {
     value: "Oslo",
-    label: "Oslo",
+    label: "Oslo, Norway",
   },
   {
     value: "Bergen",
-    label: "Bergen",
+    label: "Bergen, Norway",
   },
   {
     value: "Trondheim",
-    label: "Trondheim",
+    label: "Trondheim, Norway",
   },
   {
     value: "Stavanger",
-    label: "Stavanger",
+    label: "Stavanger, Norway",
   },
   {
     value: "Tromsø",
-    label: "Tromsø",
+    label: "Tromsø, Norway",
   },
 ]
 
@@ -56,7 +56,7 @@ export function LocationFilterCombobox() {
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger asChild>
           <Button variant="outline" className="w-[150px] justify-start">
-            {selectedLocation ? <>{selectedLocation.label}</> : <>Set location</>}
+            {selectedLocation ? <>{selectedLocation.label}</> : <>Oslo</>}
           </Button>
         </PopoverTrigger>
         <PopoverContent className="p-0" side="right" align="start">

@@ -97,3 +97,6 @@ export function formatEventDate(dateString: string): string {
 // ------------------------------
 // ------------------------------
 
+export function UseCurrentLocation() {
+  
+}

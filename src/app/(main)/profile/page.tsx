@@ -1,4 +1,4 @@
-/* Profile page */
+/* Profile page: DELETE THIS FILE */
 import { getUser } from "@/lib/data";
 
 export default async function ProfilePage() {

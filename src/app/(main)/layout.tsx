@@ -9,7 +9,7 @@ export default function MainLayout({
 }) {
   return (
     <>
-      <LoggedOutNav />
+      <LoggedINNav />
       {children}
     </>
   );

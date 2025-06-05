@@ -24,6 +24,8 @@ type eventCardProps = {
     currency: 'NOK' | 'DDK' | 'SEK' | 'USD' | 'EUR' // Change if better options are found
 }
 
+
+
 // Used in userAvatarGroup.tsx
 type UserAvatarGroupProps = {
     users: User[]

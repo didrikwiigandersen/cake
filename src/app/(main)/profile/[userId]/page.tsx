@@ -1,9 +1,13 @@
+"use client";
+
 import Image from "next/image";
 import EventCard from "@/components/ui/eventcard/eventCard";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { Link2 } from "lucide-react";
+import HorizontalEvent from "@/components/ui/profile/horizontal-event";
+import { useState } from "react";
 
 const Host = {
     name: "Ferreck Dawn",
@@ -12,7 +16,9 @@ const Host = {
     profile_imgae_url: "/artist_placeholder.png"
 }
 
-export default async function ProfilePage() {
+export default function ProfilePage() {
+    const [activeTab, setActiveTab] = useState<"current" | "past">("current");
+
     return (
         <div>
             <div className="border-solid border-1 border-gray-200 w-full flex justify-end rounded-md relative">
@@ -42,130 +48,54 @@ export default async function ProfilePage() {
                 </div>
             </div>
 
-            {/* Upcoming events */}
+            {/* Events section with toggle */}
             <div className="mt-40">
-                <h2 className="text-3xl mb-12">My events</h2>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <EventCard 
-                        imageUrl="/artist_placeholder.png" 
-                        host={Host}
-                        title="Ferreck Dawn at The Warehouse Project" 
-                        date="2021-01-01" 
-                        time="10:00" 
-                        venue="The Warehouse" 
-                        city="New York City" 
-                        totalGoing={1190} 
-                        priceMin={79}
-                        priceMax={315}
-                        currency={'USD'} 
-                    />
-                    <EventCard 
-                        imageUrl="/artist_placeholder.png" 
-                        host={Host}
-                        title="Ferreck Dawn at The Warehouse Project" 
-                        date="2021-01-01" 
-                        time="10:00" 
-                        venue="The Warehouse" 
-                        city="New York City" 
-                        totalGoing={1190} 
-                        priceMin={79}
-                        priceMax={315}
-                        currency={'USD'} 
-                    />
-                    <EventCard 
-                        imageUrl="/artist_placeholder.png" 
-                        host={Host}
-                        title="Ferreck Dawn at The Warehouse Project" 
-                        date="2021-01-01" 
-                        time="10:00" 
-                        venue="The Warehouse" 
-                        city="New York City" 
-                        totalGoing={1190} 
-                        priceMin={79}
-                        priceMax={315}
-                        currency={'USD'} 
-                    />
-                    <EventCard 
-                        imageUrl="/artist_placeholder.png" 
-                        host={Host}
-                        title="Ferreck Dawn at The Warehouse Project" 
-                        date="2021-01-01" 
-                        time="10:00" 
-                        venue="The Warehouse" 
-                        city="New York City" 
-                        totalGoing={1190} 
-                        priceMin={79}
-                        priceMax={315}
-                        currency={'USD'} 
-                    />
-                    <EventCard 
-                        imageUrl="/artist_placeholder.png" 
-                        host={Host}
-                        title="Ferreck Dawn at The Warehouse Project" 
-                        date="2021-01-01" 
-                        time="10:00" 
-                        venue="The Warehouse" 
-                        city="New York City" 
-                        totalGoing={1190} 
-                        priceMin={79}
-                        priceMax={315}
-                        currency={'USD'} 
-                    />
-                    <EventCard 
-                        imageUrl="/artist_placeholder.png" 
-                        host={Host}
-                        title="Ferreck Dawn at The Warehouse Project" 
-                        date="2021-01-01" 
-                        time="10:00" 
-                        venue="The Warehouse" 
-                        city="New York City" 
-                        totalGoing={1190} 
-                        priceMin={79}
-                        priceMax={315}
-                        currency={'USD'} 
-                    />
-                    <EventCard 
-                        imageUrl="/artist_placeholder.png" 
-                        host={Host}
-                        title="Ferreck Dawn at The Warehouse Project" 
-                        date="2021-01-01" 
-                        time="10:00" 
-                        venue="The Warehouse" 
-                        city="New York City"
-                        totalGoing={1190} 
-                        priceMin={79}
-                        priceMax={315}
-                        currency={'USD'} 
-                    />
-                    <EventCard 
-                        imageUrl="/artist_placeholder.png" 
-                        host={Host}
-                        title="Ferreck Dawn at The Warehouse Project" 
-                        date="2021-01-01" 
-                        time="10:00" 
-                        venue="The Warehouse" 
-                        city="New York City" 
-                        totalGoing={1190} 
-                        priceMin={79}
-                        priceMax={315}
-                        currency={'USD'} 
-                    />
-                    <EventCard 
-                        imageUrl="/artist_placeholder.png" 
-                        host={Host}
-                        title="Ferreck Dawn at The Warehouse Project" 
-                        date="2021-01-01" 
-                        time="10:00" 
-                        venue="The Warehouse" 
-                        city="New York City" 
-                        totalGoing={1190} 
-                        priceMin={79}
-                        priceMax={315}
-                        currency={'USD'} 
-                    />
+                {/* Tab headers */}
+                <div className="flex gap-8 mb-12">
+                    <button
+                        onClick={() => setActiveTab("current")}
+                        className={`text-3xl transition-opacity duration-200 ${
+                            activeTab === "current" ? "opacity-100" : "opacity-50"
+                        }`}
+                    >
+                        My events
+                    </button>
+                    <button
+                        onClick={() => setActiveTab("past")}
+                        className={`text-3xl transition-opacity duration-200 ${
+                            activeTab === "past" ? "opacity-100" : "opacity-50"
+                        }`}
+                    >
+                        Past events
+                    </button>
                 </div>
+
+                {/* Events content */}
+                <div className="flex flex-col gap-8">
+                    {activeTab === "current" ? (
+                        <>
+                            <HorizontalEvent />
+                            <HorizontalEvent />
+                            <HorizontalEvent />
+                            <HorizontalEvent />
+                        </>
+                    ) : (
+                        <>
+                            {/* Past events - you can replace these with actual past event data */}
+                            <div className="opacity-75">
+                                <HorizontalEvent />
+                            </div>
+                            <div className="opacity-75">
+                                <HorizontalEvent />
+                            </div>
+                            <div className="opacity-75">
+                                <HorizontalEvent />
+                            </div>
+                        </>
+                    )}
                 </div>
             </div>
+        </div>
     )
 }
 

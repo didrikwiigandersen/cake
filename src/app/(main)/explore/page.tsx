@@ -8,6 +8,7 @@ import FilterButton from "@/components/ui/explore/filter-button"
 import { LocationFilterCombobox } from "@/components/ui/explore/location-filter-combobox"
 import { TypeFilterCombobox } from "@/components/ui/explore/type-filter-combobox"
 import { PriceFilterCombobox } from "@/components/ui/explore/price-filter-combobox"
+import { DateFilterCombobox } from "@/components/ui/explore/date-filter-combobox"
 
 const Host = {
     name: "Ferreck Dawn",
@@ -30,6 +31,7 @@ export default function ExplorePage() {
                 <LocationFilterCombobox />
                 <TypeFilterCombobox />
                 <PriceFilterCombobox />
+                <DateFilterCombobox />
             </div>
 
             <FilterButton />

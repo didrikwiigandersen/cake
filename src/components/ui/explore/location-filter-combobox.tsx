@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { MapPin } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -55,8 +56,9 @@ export function LocationFilterCombobox() {
     <div className="flex items-center space-x-4">
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger asChild>
-          <Button variant="outline" className="w-[150px] justify-start">
-            {selectedLocation ? <>{selectedLocation.label}</> : <>Oslo</>}
+          <Button variant="outline" className="min-w-[120px] justify-start">
+            <MapPin className="mr-2 h-4 w-4 flex-shrink-0" />
+            <span className="whitespace-nowrap">{selectedLocation ? <>{selectedLocation.label}</> : <>Oslo</>}</span>
           </Button>
         </PopoverTrigger>
         <PopoverContent className="p-0" side="right" align="start">

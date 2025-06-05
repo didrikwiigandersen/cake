@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { TrendingUp } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -45,8 +46,9 @@ export function TypeFilterCombobox() {
     <div className="flex items-center space-x-4">
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger asChild>
-          <Button variant="outline" className="w-[150px] justify-start">
-            {selectedStatus ? <>{selectedStatus.label}</> : <span>Trending</span>}
+          <Button variant="outline" className="min-w-[120px] justify-start">
+            <TrendingUp className="mr-2 h-4 w-4 flex-shrink-0" />
+            <span className="whitespace-nowrap">{selectedStatus ? <>{selectedStatus.label}</> : <span>Trending</span>}</span>
           </Button>
         </PopoverTrigger>
         <PopoverContent className="p-0" side="right" align="start">

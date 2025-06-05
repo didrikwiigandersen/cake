@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { DollarSign } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import {
   Popover,
@@ -70,8 +71,9 @@ export function PriceFilterCombobox() {
     <div className="flex items-center space-x-4">
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger asChild>
-          <Button variant="outline" className="w-[150px] justify-start">
-            {formatDisplayText()}
+          <Button variant="outline" className="min-w-[120px] justify-start">
+            <DollarSign className="mr-2 h-4 w-4 flex-shrink-0" />
+            <span className="whitespace-nowrap">{formatDisplayText()}</span>
           </Button>
         </PopoverTrigger>
         <PopoverContent className="w-80 p-6" side="bottom" align="start">

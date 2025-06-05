@@ -158,9 +158,9 @@ export function DateFilterCombobox() {
     <div className="flex items-center space-x-4">
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger asChild>
-          <Button variant="outline" className="w-[200px] justify-start">
+          <Button variant="outline" className="min-w-[120px] justify-start">
             <CalendarIcon className="mr-2 h-4 w-4 flex-shrink-0" />
-            <span className="truncate">{formatDisplayText()}</span>
+            <span className="whitespace-nowrap">{formatDisplayText()}</span>
           </Button>
         </PopoverTrigger>
         <PopoverContent className="w-96 p-0" side="bottom" align="start">

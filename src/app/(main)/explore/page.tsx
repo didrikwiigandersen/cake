@@ -3,6 +3,7 @@ import EventCard from "@/components/ui/eventcard/eventCard"
 import ExploreSearch from "@/components/ui/explore/explore-search"
 import FeaturedCard from "@/components/ui/explore/featured-card"
 import FilterButton from "@/components/ui/explore/filter-button"
+import { LocationFilterCombobox } from "@/components/ui/explore/location-filter-combobox"
 
 const Host = {
     name: "Ferreck Dawn",
@@ -16,6 +17,12 @@ export default function ExplorePage() {
         <div className="space-y-6">
             <FeaturedCard />
             <ExploreSearch />
+            
+
+            <div className="flex flex-col gap-6">
+                <LocationFilterCombobox />
+            </div>
+
             <FilterButton />
 
             {/* Title Section */}

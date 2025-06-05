@@ -6,7 +6,7 @@ import { Card } from "@/components/ui/card"
 
 export default function FeaturedCard() {
     return (
-        <Card className="w-full h-52">
+        <Card className="w-full h-64">
          
         </Card>
     )

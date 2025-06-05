@@ -17,9 +17,6 @@ const Host = {
     profile_imgae_url: "/artist_placeholder.png"
 }
 
-
-
-
 export default function ExplorePage() {
     return (
         <div className="space-y-6">

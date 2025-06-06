@@ -1,40 +1,71 @@
 /* Renders the left navigation bar used in the settings pane */
+
+'use client'
+
 import Link from "next/link";
-import { User, Settings, CreditCard, Bell, Shield } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { User, Settings, CreditCard, Bell, Shield, LogOut } from "lucide-react";
 
 export default function VerticalNav() {
+    const pathname = usePathname();
+
     return (
         <div className="absolute flex flex-col h-full w-xs bg-muted/40 border-r border-border">
 
-          <div className="m-6">
-            <p className="text-sm text-muted-foreground font-semibold">Settings</p>
+          <div className="my-6 mx-4">
+            <p className="text-xs text-muted-foreground px-3">Settings</p>
 
-            <div className="flex flex-col gap-4 mt-6">
-              <Link href="/settings/profile">
+            <div className="flex flex-col gap-2 mt-3">
+              <Link 
+                href="/settings/profile"
+                className={`rounded-lg px-3 py-2 hover:bg-muted/90 transition-colors ${
+                  pathname === '/settings/profile' ? 'bg-muted/90' : ''
+                }`}
+              >
                 <div className="flex items-center gap-2">
                   <User className="w-4 h-4" />
                   <p className="text-sm text-foreground">Profile</p>
                 </div>
               </Link>
-              <Link href="/settings/account">
+              <Link 
+                href="/settings/account"
+                className={`rounded-lg px-3 py-2 hover:bg-muted/90 transition-colors ${
+                  pathname === '/settings/account' ? 'bg-muted/90' : ''
+                }`}
+              >
                 <div className="flex items-center gap-2">
                   <Settings className="w-4 h-4" />
                   <p className="text-sm text-foreground">Account</p>
                 </div>
               </Link>
-              <Link href="/settings/payments">
+              <Link 
+                href="/settings/payments"
+                className={`rounded-lg py-2 px-3 hover:bg-muted/90 transition-colors ${
+                  pathname === '/settings/payments' ? 'bg-muted/90' : ''
+                }`}
+              >
                 <div className="flex items-center gap-2">
                   <CreditCard className="w-4 h-4" />
                   <p className="text-sm text-foreground">Payments</p>
                 </div>
               </Link>
-              <Link href="/settings/notifications">
+              <Link 
+                href="/settings/notifications"
+                className={`rounded-lg px-3 py-2 hover:bg-muted/90 transition-colors ${
+                  pathname === '/settings/notifications' ? 'bg-muted/90' : ''
+                }`}
+              >
                 <div className="flex items-center gap-2">
                   <Bell className="w-4 h-4" />
                   <p className="text-sm text-foreground">Notifications</p>
                 </div>
               </Link>
-              <Link href="/settings/privacy">
+              <Link 
+                href="/settings/privacy"
+                className={`rounded-lg px-3 py-2 hover:bg-muted/90 transition-colors ${
+                  pathname === '/settings/privacy' ? 'bg-muted/90' : ''
+                }`}
+              >
                 <div className="flex items-center gap-2">
                   <Shield className="w-4 h-4" />
                   <p className="text-sm text-foreground">Privacy</p>
@@ -42,6 +73,17 @@ export default function VerticalNav() {
               </Link>
             </div>
           </div>
+
+          {/* Action Buttons at Bottom */}
+          <div className="mt-auto m-6">
+            <div className="flex flex-col gap-4">
+                <div className="flex items-center gap-2 px-3 hover:opacity-70 transition-opacity cursor-pointer">
+                  <LogOut className="w-4 h-4" />
+                  <p className="text-sm text-foreground">Log out</p>
+               </div>
+            </div>
+          </div>
+
         </div>
     )
 }

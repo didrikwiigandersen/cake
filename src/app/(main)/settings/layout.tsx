@@ -7,11 +7,14 @@ export default function SettingsLayout({
     children: React.ReactNode;
   }) {
     return (
-        <div>
-            <div>
-                <VerticalNav />
-                {children}
+        <div className="flex flex-row h-full w-full">
+            <VerticalNav className="basis-xs" />
+            <div className="flex-1 relative overflow-hidden">
+                <div className="h-full overflow-auto">
+                    {children}
+                </div>
             </div>
         </div>
     );
   } 
+

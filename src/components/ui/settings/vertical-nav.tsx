@@ -5,12 +5,17 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { User, Settings, CreditCard, Bell, Shield, LogOut } from "lucide-react";
+import { cn } from "@/lib/utils";
 
-export default function VerticalNav() {
+interface VerticalNavProps {
+    className?: string;
+}
+
+export default function VerticalNav({ className }: VerticalNavProps) {
     const pathname = usePathname();
 
     return (
-        <div className="absolute flex flex-col h-full w-xs bg-muted/40 border-r border-border">
+        <div className={cn("flex flex-col h-full bg-muted/40 border-r border-border", className)}>
 
           <div className="my-6 mx-4">
             <p className="text-xs text-muted-foreground px-3">Settings</p>

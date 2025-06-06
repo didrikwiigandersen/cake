@@ -35,7 +35,7 @@ export default function LoggedINNav() {
                             key={link.name}
                             href={link.href}
                             className={clsx(
-                                "px-3 py-1.5 text-sm text-zinc-900 transition-all duration-200 ease-in-out rounded-md",
+                                "px-3 py-2 text-sm text-zinc-900 transition-all duration-200 ease-in-out rounded-md",
                                 pathname === link.href 
                                     ? "bg-muted/50" 
                                     : "hover:bg-muted/90"
@@ -46,7 +46,15 @@ export default function LoggedINNav() {
                     ))}
 
                     {/* Profile Section with Image and Name */}
-                    <Link href="/settings/account" className="bg-muted/50 rounded-lg px-3 py-2 hover:bg-muted/90 transition-colors">
+                    <Link 
+                        href="/settings/profile" 
+                        className={clsx(
+                            "px-3 py-2 text-sm text-zinc-900 transition-all duration-200 ease-in-out rounded-md",
+                            pathname === "/settings/profile" 
+                                ? "bg-muted/50" 
+                                : "hover:bg-muted/90"
+                        )}
+                    >
                         <div className="flex items-center gap-2">
                             {/* Profile Image */}
                             <div className="w-6 h-6 rounded-full overflow-hidden flex-shrink-0">

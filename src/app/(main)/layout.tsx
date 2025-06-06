@@ -8,9 +8,11 @@ export default function MainLayout({
   children: React.ReactNode;
 }) {
   return (
-    <>
+    <div className="grid grid-rows-[1fr_18fr] h-screen">
       <LoggedINNav />
-      {children}
-    </>
+      <div className="relative overflow-auto">
+        {children}
+      </div>
+    </div>
   );
 } 

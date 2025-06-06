@@ -1,4 +1,5 @@
 /* Renders the laft-hand menu once and slots panes on the right */
+import VerticalNav from "@/components/ui/settings/vertical-nav";
 
 export default function SettingsLayout({
     children,
@@ -6,8 +7,9 @@ export default function SettingsLayout({
     children: React.ReactNode;
   }) {
     return (
-        <div className="flex min-h-svh w-full justify-center p-6 md:p-10 bg-muted/40">
-            <div className="w-full max-w-7xl">
+        <div>
+            <div>
+                <VerticalNav />
                 {children}
             </div>
         </div>

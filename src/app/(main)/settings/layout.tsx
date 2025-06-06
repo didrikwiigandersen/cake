@@ -1,3 +1,5 @@
+/* Renders the laft-hand menu once and slots panes on the right */
+
 export default function SettingsLayout({
     children,
   }: {

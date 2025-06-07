@@ -11,7 +11,7 @@ import clsx from 'clsx';
 const navLinks = [
     { name: 'Explore', label: 'Explore', href: '/explore' },
     { name: 'Feed', label: 'Feed', href: '/feed' },
-    { name: 'Events', label: 'Events', href: '/events' },
+    { name: 'Events', label: 'Events', href: '/events/active' },
     { name: 'Tickets', label: 'Tickets', href: '/tickets' },
 ];
 

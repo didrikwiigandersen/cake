@@ -97,6 +97,53 @@ export function formatEventDate(dateString: string): string {
 // ------------------------------
 // ------------------------------
 
-export function UseCurrentLocation() {
-  
+// ------------------------------
+// ------------------------------
+
+// URL parsing functions for profile links
+export function parseDomainFromUrl(url: string): string {
+  try {
+    // Add protocol if missing
+    const urlWithProtocol = url.startsWith('http') ? url : `https://${url}`
+    const urlObj = new URL(urlWithProtocol)
+    let domain = urlObj.hostname.toLowerCase()
+    
+    // Remove 'www.' prefix if present
+    domain = domain.replace(/^www\./, '')
+    
+    // Get the main domain name (before the first dot)
+    const domainParts = domain.split('.')
+    const mainDomain = domainParts[0]
+    
+    // Get the path and extract meaningful part
+    let path = urlObj.pathname
+    
+    // Remove leading and trailing slashes
+    path = path.replace(/^\/+|\/+$/g, '')
+    
+    // For common patterns, extract the username/identifier
+    if (path) {
+      // Remove common prefixes like 'in/', 'user/', 'channel/', etc.
+      path = path.replace(/^(in|user|channel|c|@)\//, '')
+      
+      // Take only the first part of the path (before next slash)
+      const pathParts = path.split('/')
+      const identifier = pathParts[0]
+      
+      if (identifier && identifier.length > 0) {
+        return `${mainDomain}/${identifier}`
+      }
+    }
+    
+    // If no meaningful path, just return the domain
+    return mainDomain
+  } catch (error) {
+    // If URL parsing fails, try to extract domain manually
+    const match = url.match(/(?:https?:\/\/)?(?:www\.)?([^\/\?]+)/i)
+    if (match && match[1]) {
+      const domain = match[1].split('.')[0]
+      return domain.toLowerCase()
+    }
+    return 'website'
+  }
 }

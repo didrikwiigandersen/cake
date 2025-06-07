@@ -1,3 +1,5 @@
+/* Account settings page */
+
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -6,7 +8,7 @@ import { Button } from "@/components/ui/button";
 export default function AccountPage() {
     return (
         <div className="h-full w-full flex flex-col">
-            <div className="my-6 mx-4 flex flex-col gap-14">
+            <div className="m-8 flex flex-col gap-12">
                 {/* Update Phone Number */}
                 <div className="w-full flex flex-col gap-4">
                     <Label className="text-md">Change your phone number</Label>

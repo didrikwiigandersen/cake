@@ -11,10 +11,19 @@ export default function SettingsLayout({
             <VerticalNav className="basis-xs" />
             <div className="flex-1 relative overflow-hidden">
                 <div className="h-full overflow-auto">
+                <div className="h-full w-full flex flex-col">
                     {children}
                 </div>
+              </div>
             </div>
-        </div>
-    );
-  } 
+          </div>
+      );
+    } 
+
+
+
+
+
+
+
 

@@ -76,12 +76,18 @@ export default function VerticalNav({ className }: VerticalNavProps) {
                   <p className="text-sm text-foreground">Privacy</p>
                 </div>
               </Link>
+              
+              {/* Divider */}
+              <div className="h-px w-full bg-muted my-4" />
             </div>
           </div>
 
           {/* Action Buttons at Bottom */}
           <div className="mt-auto m-6">
             <div className="flex flex-col gap-4">
+                {/* Divider */}
+                <div className="h-px w-full bg-muted" />
+                
                 <div className="flex items-center gap-2 px-3 hover:opacity-70 transition-opacity cursor-pointer">
                   <LogOut className="w-4 h-4" />
                   <p className="text-sm text-foreground">Log out</p>

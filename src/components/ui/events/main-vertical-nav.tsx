@@ -4,10 +4,11 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CalendarCheck, History, UserPlus, Coins, Info, ChevronDown, ChevronRight } from "lucide-react";
+import { CalendarCheck, History, UserPlus, Coins, Info, ChevronDown, ChevronRight, Plus, FileText } from "lucide-react";
 import { useState } from "react";
 
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 
 interface MainVerticalNavProps {
     className?: string;
@@ -200,6 +201,35 @@ export default function MainVerticalNav({ className }: MainVerticalNavProps) {
                     <p className="text-sm text-foreground">Payouts</p>
                   </div>
                 </Link>
+
+                {/* Divider */}
+                <div className="h-px w-full bg-muted my-4" />
+                
+                {/* Create Event Button */}
+                <Button 
+                  className="w-full justify-start gap-2 px-3 mb-2" 
+                  variant="default"
+                  size="sm"
+                >
+                  <Plus className="w-4 h-4" />
+                  Create Event
+                </Button>
+                
+                {/* See Drafts Link */}
+                <Link 
+                  href="/events/drafts"
+                  className={`rounded-lg px-3 py-2 hover:bg-muted/90 transition-colors ${
+                    isCurrentPage('/events/drafts') ? 'bg-muted/90' : ''
+                  }`}
+                >
+                  <div className="flex items-center gap-2">
+                    <FileText className="w-4 h-4" />
+                    <p className="text-sm text-foreground">See Drafts</p>
+                  </div>
+                </Link>
+
+                <div className="h-px w-full bg-muted my-4" />
+                
               </div>
             </div>
           </div>

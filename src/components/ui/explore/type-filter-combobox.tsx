@@ -36,7 +36,7 @@ const statuses: Status[] = [
   }
 ]
 
-export function TypeFilterCombobox() {
+export default function TypeFilterCombobox() {
   const [open, setOpen] = React.useState(false)
   const [selectedStatus, setSelectedStatus] = React.useState<Status | null>(
     null

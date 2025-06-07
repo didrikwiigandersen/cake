@@ -12,9 +12,8 @@ import Link from 'next/link';
 
 export default function EventCard() {
     return (
-    <div className="w-full my-10">
+    <div className="w-full my-6">
         <Card className="w-full">
-
             <CardHeader>
                 <div className="flex items-center justify-between">
                     <CardTitle>Ferreck Dawn at the Warehouse Project</CardTitle>

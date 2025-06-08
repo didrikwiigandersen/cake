@@ -1,7 +1,3 @@
-/*
- * Stacked area chart showing revenue by ticket type over type. Interactive in that you can select the period.
- */
-
 "use client"
 
 import * as React from "react"
@@ -131,16 +127,16 @@ const chartConfig = {
     label: "Visitors",
   },
   desktop: {
-    label: "Regular",
+    label: "Desktop",
     color: "var(--chart-6)",
   },
   mobile: {
-    label: "Special",
+    label: "Mobile",
     color: "var(--chart-7)",
   },
 } satisfies ChartConfig
 
-export function ChartAreaInteractive() {
+export function RevenueByTicketChart() {
   const [timeRange, setTimeRange] = React.useState("90d")
 
   const filteredData = chartData.filter((item) => {
@@ -161,9 +157,9 @@ export function ChartAreaInteractive() {
     <Card className="pt-0">
       <CardHeader className="flex items-center gap-2 space-y-0 border-b py-5 sm:flex-row">
         <div className="grid flex-1 gap-1">
-          <CardTitle>Revenue by ticket type</CardTitle>
+          <CardTitle>Revenue</CardTitle>
           <CardDescription>
-            Showing revenue by ticket type for the last 3 months
+            Showing revenue  by ticket type for the last {timeRange.replace("d", " days")}
           </CardDescription>
         </div>
         <Select value={timeRange} onValueChange={setTimeRange}>
@@ -261,7 +257,6 @@ export function ChartAreaInteractive() {
               stroke="var(--color-desktop)"
               stackId="a"
             />
-            <ChartLegend content={<ChartLegendContent />} />
           </AreaChart>
         </ChartContainer>
       </CardContent>

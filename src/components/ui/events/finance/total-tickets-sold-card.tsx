@@ -3,7 +3,7 @@ import { Label } from "@radix-ui/react-label";
 
 export default function TotalTicketsSoldCard() {
     return (
-        <Card className="w-72 h-36 flex flex-col justify-center">
+        <Card className="w-72 h-40 flex flex-col justify-center">
             <CardHeader>
                 <Label className="text-sm font-medium">Tickets Sold</Label>
                 <CardTitle className="text-4xl font-bold">1,234</CardTitle>

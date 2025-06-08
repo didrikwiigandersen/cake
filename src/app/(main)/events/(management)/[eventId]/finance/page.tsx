@@ -7,17 +7,18 @@ import TotalTicketsSoldCard from "@/components/ui/events/finance/total-tickets-s
 
 export default function FinancePage() {
     return (
-        <div className="h-full w-full m-6 flex flex-col gap-6">
+        <div className="h-full w-full bg-red-500">
+            <div className="m-6 flex flex-col gap-6 bg-blue-500">
+                {/* Total revenue and total profit */}
+                <div className="flex flex-row gap-6">
+                    <TotalRevenueCard />
+                    <TotalTicketsSoldCard />
+                </div>
 
-            {/* Total revenue and total profit */}
-            <div className="flex flex-row gap-6">
-                <TotalRevenueCard />
-                <TotalTicketsSoldCard />
-            </div>
-
-            {/* Revenue by ticket type over time */}
-            <div className="w-full">
-              <ChartAreaInteractive/>
+                {/* Revenue by ticket type over time */}
+                <div className="w-full">
+                <ChartAreaInteractive/>
+                </div>
             </div>
         </div>
     )

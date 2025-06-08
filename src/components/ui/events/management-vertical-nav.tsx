@@ -34,16 +34,16 @@ export default function ManagementVerticalNav({ className }: VerticalNavProps) {
                 </div>
               </Link>
 
-              {/* Purchases */}
+              {/* Payments */}
               <Link 
-                href="/events/1/purchases"
+                href="/events/1/payments"
                 className={`rounded-lg px-3 py-2 hover:bg-muted/90 transition-colors ${
-                  pathname === '/events/1/purchases' ? 'bg-muted/90' : ''
+                  pathname === '/events/1/payments' ? 'bg-muted/90' : ''
                 }`}
               >
                 <div className="flex items-center gap-2">
                   <TicketCheck className="w-4 h-4" />
-                  <p className="text-sm text-foreground">Purchases</p>
+                  <p className="text-sm text-foreground">Payments</p>
                 </div>
               </Link>
 

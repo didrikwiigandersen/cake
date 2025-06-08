@@ -8,6 +8,9 @@ import {
   TableRow,
 } from "@/components/ui/table"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { ArrowRight, Info } from "lucide-react"
+import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from "@/components/ui/tooltip"
+import Link from "next/link"
 
 // Mock data for ticket types - this would come from your event data
 const ticketTypes = [
@@ -78,7 +81,27 @@ export function ProfitFeesTable() {
             </TableRow>
             <TableRow>
               <TableCell colSpan={3} className="text-muted-foreground">
-                Cake Fees (2.9% + $0.30/ticket)
+                <div className="flex flex-row gap-2 items-center">
+                    Cake Fees
+                    <TooltipProvider>
+                        <Tooltip>
+                            <TooltipTrigger asChild>
+                                <Info className="w-4 h-4" />
+                            </TooltipTrigger>
+                                                          <TooltipContent>
+                                 <div className="flex items-center gap-2">
+                                     <p>Cake takes $0.30 per ticket + 2.9% of the ticket price.</p>
+                                     <Link 
+                                       href="/"
+                                       className="font-bold inline-flex items-center gap-1 text-sm">
+                                         Learn more
+                                         <ArrowRight className="w-4 h-4" />
+                                     </Link>
+                                 </div>
+                              </TooltipContent>
+                        </Tooltip>
+                    </TooltipProvider>
+                </div>
               </TableCell>
               <TableCell className="text-right text-muted-foreground">
                 ({formatCurrency(cakeFees)})

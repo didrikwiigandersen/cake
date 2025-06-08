@@ -43,7 +43,7 @@ export default function FinancePage() {
                     <RevenueByTicketChart />
                 </div>
                   {/* Profit and fees breakdown */}
-                  <div className="w-full">
+                  <div className="w-full mb-6">
                     <ProfitFeesTable />
                 </div>
             </div>

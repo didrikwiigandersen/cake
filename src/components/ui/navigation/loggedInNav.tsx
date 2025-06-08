@@ -30,20 +30,26 @@ export default function LoggedINNav() {
 
                 {/* Right: Nav links and button */}
                 <div className="flex items-center gap-12" role="navigation">
-                    {navLinks.map((link) => (
-                        <Link
-                            key={link.name}
-                            href={link.href}
-                            className={clsx(
-                                "px-3 py-2 text-sm text-zinc-900 transition-all duration-200 ease-in-out rounded-md",
-                                pathname === link.href 
-                                    ? "bg-muted/50" 
-                                    : "hover:bg-muted/90"
-                            )}
-                        >
-                            {link.label}
-                        </Link>
-                    ))}
+                    {navLinks.map((link) => {
+                        // Extract base path from href (e.g., '/events/active' -> '/events')
+                        const basePath = '/' + link.href.split('/')[1];
+                        const isActive = pathname.startsWith(basePath);
+                        
+                        return (
+                            <Link
+                                key={link.name}
+                                href={link.href}
+                                className={clsx(
+                                    "px-3 py-2 text-sm text-zinc-900 transition-all duration-200 ease-in-out rounded-md",
+                                    isActive 
+                                        ? "bg-muted/50" 
+                                        : "hover:bg-muted/90"
+                                )}
+                            >
+                                {link.label}
+                            </Link>
+                        );
+                    })}
 
                     {/* Profile Section with Image and Name */}
                     <Link 

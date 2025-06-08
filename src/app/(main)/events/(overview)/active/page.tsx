@@ -15,7 +15,6 @@ export default function ActiveEventsPage() {
                 <EventCard />
                 <EventCard />
                 <EventCard />
-                <EventCard />
             </div>
         </div>
     )

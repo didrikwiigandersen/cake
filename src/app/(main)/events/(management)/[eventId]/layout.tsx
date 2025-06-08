@@ -11,9 +11,9 @@ export default function EventsLayout({
     return (
         <div className="flex flex-row h-full w-full">
             <ManagementVerticalNav className="basis-xs" />
-            <div className="flex-1 relative overflow-hidden bg-blue-500">
-                <div className="h-full overflow-auto bg-green-500">
-                <div className="h-full w-full flex justify-center bg-yellow-500">
+            <div className="flex-1 relative overflow-hidden">
+                <div className="h-full overflow-auto ">
+                <div className="h-full w-full flex justify-center">
                     {children}
                 </div>
               </div>

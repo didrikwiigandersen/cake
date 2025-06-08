@@ -1,5 +1,5 @@
 /* Renders the laft-hand menu once and slots panes on the right */
-import MainVerticalNav from "@/components/ui/events/main-vertical-nav";
+import MainVerticalNav from "@/components/ui/events/overview-vertical-nav";
 
 export default function EventsLayout({
     children,

@@ -1,8 +1,10 @@
 /* The finance page. */
 
 import { RevenueByTicketChart } from "@/components/ui/events/finance/revenue-by-ticket-chart";
-import BarChartCard from "@/components/ui/events/finance/bar-chart-card";
+import { ChartPieDonutActive } from "@/components/ui/events/finance/revenue-by-type-pie-chart";
 import FinanceMetricCard from "@/components/ui/events/finance/finance-metric-card";
+
+import { ProfitFeesTable } from "@/components/ui/events/finance/profit-fees-table";
 
 export default function FinancePage() {
     return (
@@ -30,19 +32,19 @@ export default function FinancePage() {
                     />
 
                     <FinanceMetricCard
-                        title="Tickets Sold"
-                        value="1,247"
-                        trendPercentage="-5.2%"
+                        title="Refunds"
+                        value="$1,231.89"
+                        trendPercentage="+10.2%"
                     />
                 </div>
+
                 {/* Revenue by ticket type over time */}
                 <div className="w-full">
                     <RevenueByTicketChart />
                 </div>
-
-                <div className="flex gap-6">
-
-
+                  {/* Profit and fees breakdown */}
+                  <div className="w-full">
+                    <ProfitFeesTable />
                 </div>
             </div>
         </div>

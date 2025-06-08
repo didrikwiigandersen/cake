@@ -1,3 +1,9 @@
+/*
+ * The table column toggle for the transactions table.
+ * 
+ * Used shadcn ui and AI.
+ */
+
 "use client"
 
 import { DropdownMenuTrigger } from "@radix-ui/react-dropdown-menu"

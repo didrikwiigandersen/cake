@@ -1,3 +1,9 @@
+/*
+ * The table header for the transactions table. Takes the column and title as props.
+ * 
+ * Used shadcn ui and AI.
+ */
+
 import { Column } from "@tanstack/react-table"
 import { ArrowDown, ArrowUp, ChevronsUpDown, EyeOff } from "lucide-react"
 

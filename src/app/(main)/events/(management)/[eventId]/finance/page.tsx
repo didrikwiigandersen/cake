@@ -2,7 +2,7 @@
 
 import { RevenueByTicketChart } from "@/components/ui/events/finance/revenue-by-ticket-chart";
 import FinanceMetricCard from "@/components/ui/events/finance/finance-metric-card";
-
+import { RevenueByTypePieChart } from "@/components/ui/events/finance/revenue-by-type-pie-chart";
 import { ProfitFeesTable } from "@/components/ui/events/finance/profit-fees-table";
 
 export default function FinancePage() {
@@ -39,8 +39,13 @@ export default function FinancePage() {
                     </div>
 
                     {/* Revenue by ticket type over time */}
-                    <div className="w-full">
-                        <RevenueByTicketChart />
+                    <div className="w-full flex gap-6">
+                        <div className="basis-7/10">
+                            <RevenueByTicketChart />
+                        </div>
+                        <div className="basis-3/10 h-full">
+                            <RevenueByTypePieChart />
+                        </div>
                     </div>
                     {/* Profit and fees breakdown */}
                     <div className="w-full">

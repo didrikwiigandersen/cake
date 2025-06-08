@@ -127,12 +127,12 @@ const chartConfig = {
     label: "Visitors",
   },
   desktop: {
-    label: "Desktop",
-    color: "var(--chart-6)",
+    label: "General Admission",
+    color: "var(--chart-3)",
   },
   mobile: {
-    label: "Mobile",
-    color: "var(--chart-7)",
+    label: "VIP",
+    color: "var(--chart-2)",
   },
 } satisfies ChartConfig
 
@@ -154,7 +154,7 @@ export function RevenueByTicketChart() {
   })
 
   return (
-    <Card className="pt-0">
+    <Card className="pt-0 h-full">
       <CardHeader className="flex items-center gap-2 space-y-0 border-b py-5 sm:flex-row">
         <div className="grid flex-1 gap-1">
           <CardTitle>Revenue by day</CardTitle>

@@ -26,7 +26,6 @@ export default function FinanceMetricCard({
                 <div className="flex items-center justify-between mb-2">
                     <div className="flex items-center gap-2">
                         <CardDescription className="text-sm font-medium">{title}</CardDescription>
-                        <Info className="w-4 h-4 text-muted-foreground" />
                     </div>
                     <Badge variant="outline">
                         <TrendIcon className="w-4 h-4" /> 
@@ -40,7 +39,7 @@ export default function FinanceMetricCard({
                 <div className="flex flex-col gap-2">
                     <div className="flex items-center gap-2">
                         <CardTitle className="text-sm font-bold">{trendDescription}</CardTitle>
-                        <TrendIcon className="w-4 h-4" />
+                        <TrendIcon className="w-4 h-4"/>
                     </div>
                     <CardDescription className="text-sm font-medium">{detailedDescription}</CardDescription>
                 </div>

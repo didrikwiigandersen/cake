@@ -21,7 +21,7 @@ export default function FinanceMetricCard({
     const detailedDescription = `${title} ${isUpTrend ? 'grew' : 'declined'} ${trendPercentage} compared to last week`;
 
     return (
-        <Card className="w-72 h-58 w-max-72 h-max-58 flex flex-col">
+        <Card className="w-72 h-58 flex flex-col">
             <CardHeader>
                 <div className="flex items-center justify-between mb-2">
                     <div className="flex items-center gap-2">

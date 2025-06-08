@@ -157,7 +157,7 @@ export function RevenueByTicketChart() {
     <Card className="pt-0">
       <CardHeader className="flex items-center gap-2 space-y-0 border-b py-5 sm:flex-row">
         <div className="grid flex-1 gap-1">
-          <CardTitle>Revenue</CardTitle>
+          <CardTitle>Revenue by day</CardTitle>
           <CardDescription>
             Showing revenue  by ticket type for the last {timeRange.replace("d", " days")}
           </CardDescription>

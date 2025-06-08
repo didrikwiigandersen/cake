@@ -4,7 +4,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { User, Settings, CreditCard, Bell, Shield, LogOut, DollarSign, ChartArea, UserPlus, Mail, Trash, Pencil } from "lucide-react";
+import { User, Settings, CreditCard, Bell, Shield, LogOut, DollarSign, ChartArea, UserPlus, Mail, Trash, Pencil, TicketCheck } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface VerticalNavProps {
@@ -31,6 +31,19 @@ export default function ManagementVerticalNav({ className }: VerticalNavProps) {
                 <div className="flex items-center gap-2">
                   <DollarSign className="w-4 h-4" />
                   <p className="text-sm text-foreground">Finance</p>
+                </div>
+              </Link>
+
+              {/* Purchases */}
+              <Link 
+                href="/events/1/purchases"
+                className={`rounded-lg px-3 py-2 hover:bg-muted/90 transition-colors ${
+                  pathname === '/events/1/purchases' ? 'bg-muted/90' : ''
+                }`}
+              >
+                <div className="flex items-center gap-2">
+                  <TicketCheck className="w-4 h-4" />
+                  <p className="text-sm text-foreground">Purchases</p>
                 </div>
               </Link>
 

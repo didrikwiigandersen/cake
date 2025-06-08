@@ -41,9 +41,9 @@ export type Payment = {
 const getStatusBadge = (status: Payment["status"]) => {
   switch (status) {
     case "paid":
-      return <Badge variant="default" className="bg-green-100 text-green-800 hover:bg-green-100">Paid</Badge>
+      return <Badge variant="default" className="bg-green-100 text-green-800">Paid</Badge>
     case "refunded":
-      return <Badge variant="destructive">Refunded</Badge>
+      return <Badge variant="default" className="bg-red-100 text-red-800">Refunded</Badge>
     default:
       return <Badge variant="outline">{status}</Badge>
   }

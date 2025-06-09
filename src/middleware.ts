@@ -14,8 +14,9 @@ export const config = {
      * - favicon.ico (favicon file)
      * - signup (signup page)
      * - auth/inbox (inbox confirmation page)
+     * - error (error page)
      * Feel free to modify this pattern to include more paths.
      */
-    '/((?!_next/static|_next/image|favicon.ico|signup|auth/inbox|reset-password|auth/inbox-reset-password|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
+    '/((?!_next/static|_next/image|favicon.ico|signup|auth/inbox|reset-password|auth/inbox-reset-password|error|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
   ],
 }

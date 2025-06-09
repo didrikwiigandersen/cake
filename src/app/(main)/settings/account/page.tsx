@@ -4,7 +4,7 @@
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { changePassword } from "@/app/(auth)/login/actions";
+import { changePassword, changeEmail } from "@/app/(auth)/login/actions";
 
 export default function AccountPage() {
     return (
@@ -14,10 +14,10 @@ export default function AccountPage() {
                 <Label className="text-md">Change your email address</Label>
                 <div className="border-t border-gray-200 w-full"></div>
                 <p className="text-muted-foreground text-sm">You will be prompted to verify the new email address when clicking save. We'll send you a code to the new email address.</p>
-                <div className="flex gap-4">
-                    <Input type="text" placeholder="Enter your new email address" className="w-96 mt-2"></Input>
+                <form action={changeEmail} className="flex flex-col gap-2">
+                    <Input name="email" type="text" placeholder="Enter your new email address" className="w-96 mt-2"></Input>
                     <Button className="w-24 mt-2" variant="outline">Save</Button>
-                </div>
+                </form>
             </div>
 
             {/* Change your password */}
@@ -27,13 +27,13 @@ export default function AccountPage() {
                     <form action={changePassword} className="flex flex-col gap-4">
                         <Input
                             name="password"
-                            type="text" 
+                            type="password" 
                             placeholder="Enter your new password" 
                             className="w-96"
                         ></Input>
                         <Input
                             name="confirmPassword"
-                            type="text" 
+                            type="password" 
                             placeholder="Confirm your new password" 
                             className="w-96"
                         ></Input>

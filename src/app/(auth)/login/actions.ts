@@ -49,14 +49,11 @@ export async function signup(formData: FormData) {
 }
 
 export async function resetPassword(formData: FormData) {
-  console.log("Reset password button clicked");
   const supabase = await createClient()
 
   const email = formData.get('email') as string
-  console.log(email);
 
   const { data, error } = await supabase.auth.resetPasswordForEmail(email);
-  console.log(data);
 
   if (error) {
     console.log(error)
@@ -86,7 +83,7 @@ export async function updatePassword(formData: FormData) {
   redirect('/login')
 }
 
-/* Change password: called from settings/account page when logged in */
+/* Change password: called from settings/account page when logged in: REDUNDANT */
 export async function changePassword(formData: FormData) {
   const supabase = await createClient()
 
@@ -95,8 +92,24 @@ export async function changePassword(formData: FormData) {
   const { data, error } = await supabase.auth.updateUser({
     password: password
   })
-
-  console.log(data)
-  console.log("Password updated successfully!")
 }
 
+/* Change email address: called from settings/account page when logged in */
+export async function changeEmail(formData: FormData) {
+  const supabase = await createClient()
+
+  const data = {
+    email: formData.get('email') as string,
+    options: {
+      emailRedirectTo: 'http://localhost:3000/settings/account', // CHANGE
+    },
+  }
+
+  const { error } = await supabase.auth.updateUser(data);
+  
+  if (error) {
+    redirect('/error')
+  }
+  revalidatePath('/', 'layout')
+  redirect('/auth/update-email')
+}

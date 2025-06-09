@@ -16,6 +16,6 @@ export const config = {
      * - auth/inbox (inbox confirmation page)
      * Feel free to modify this pattern to include more paths.
      */
-    '/((?!_next/static|_next/image|favicon.ico|signup|auth/inbox|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
+    '/((?!_next/static|_next/image|favicon.ico|signup|auth/inbox|reset-password|auth/inbox-reset-password|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
   ],
 }

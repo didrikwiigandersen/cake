@@ -47,12 +47,12 @@ export function EmailLoginForm({
 
                   
                   {/* Reset password button */}
-                  <button
-                    formAction={resetPassword}
-                    className="ml-auto inline-block text-sm underline-offset-4 hover:underline"
+                  <a
+                    onClick={() => router.push('/reset-password')}
+                    className="ml-auto inline-block text-sm underline-offset-4 hover:underline cursor-pointer"
                   >
                     Forgot your password?
-                  </button>
+                  </a>
 
 
                 </div>

@@ -50,9 +50,37 @@ export async function signup(formData: FormData) {
 
 export async function resetPassword(formData: FormData) {
   console.log("Reset password button clicked");
-  //const supabase = await createClient()
+  const supabase = await createClient()
 
-  //const email = formData.get('email') as string
+  const email = formData.get('email') as string
+  console.log(email);
 
-  //const { data, error } = await supabase.auth.resetPasswordForEmail(email)
+  const { data, error } = await supabase.auth.resetPasswordForEmail(email);
+  console.log(data);
+
+  if (error) {
+    console.log(error)
+    redirect('/error')
+  }
+
+  revalidatePath('/', 'layout')
+  redirect('/auth/inbox-reset-password')
+}
+
+export async function updatePassword(formData: FormData) {
+  const supabase = await createClient()
+
+  const password = formData.get('password') as string
+
+  const { data, error } = await supabase.auth.updateUser({
+    password: password
+  })
+
+  if (error) {
+    console.log(error)
+    redirect('/error')
+  }
+
+  revalidatePath('/', 'layout')
+  redirect('/login')
 }

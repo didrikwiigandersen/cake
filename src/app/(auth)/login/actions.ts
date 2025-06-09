@@ -44,3 +44,12 @@ export async function signup(formData: FormData) {
   revalidatePath('/', 'layout')
   redirect('/')
 }
+
+export async function resetPassword(formData: FormData) {
+  console.log("Reset password button clicked");
+  //const supabase = await createClient()
+
+  //const email = formData.get('email') as string
+
+  //const { data, error } = await supabase.auth.resetPasswordForEmail(email)
+}

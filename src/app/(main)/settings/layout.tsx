@@ -1,5 +1,5 @@
 /* Renders the laft-hand menu once and slots panes on the right */
-import VerticalNav from "@/components/ui/settings/vertical-nav";
+import VerticalNav from "@/components/ui/settings/settings-vertical-nav";
 
 export default function SettingsLayout({
     children,

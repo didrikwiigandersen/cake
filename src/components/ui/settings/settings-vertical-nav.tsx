@@ -3,9 +3,10 @@
 'use client'
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { User, Settings, CreditCard, Bell, Shield, LogOut } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { createClient } from "@/utils/supabase/client";
 
 interface VerticalNavProps {
     className?: string;
@@ -13,6 +14,19 @@ interface VerticalNavProps {
 
 export default function VerticalNav({ className }: VerticalNavProps) {
     const pathname = usePathname();
+    const router = useRouter();
+    const supabase = createClient();
+
+    // Sign out function
+    async function signOut() {
+      const { error } = await supabase.auth.signOut();
+      if (error) {
+        console.error('Error signing out:', error);
+      } else {
+        // Redirect to home page after successful logout
+        router.push('/');
+      }
+    }
 
     return (
         <div className={cn("flex flex-col h-full bg-muted/40 border-r border-border", className)}>
@@ -88,13 +102,13 @@ export default function VerticalNav({ className }: VerticalNavProps) {
                 {/* Divider */}
                 <div className="h-px w-full bg-muted" />
                 
-                <div className="flex items-center gap-2 px-3 hover:opacity-70 transition-opacity cursor-pointer">
+                {/* Log out button */}
+                <div className="flex items-center gap-2 px-3 hover:opacity-70 transition-opacity cursor-pointer" onClick={signOut}>
                   <LogOut className="w-4 h-4" />
                   <p className="text-sm text-foreground">Log out</p>
                </div>
             </div>
           </div>
-
         </div>
     )
 }

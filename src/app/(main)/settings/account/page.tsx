@@ -46,7 +46,7 @@ export default function AccountPage() {
                 <Label className="text-md text-destructive">Delete account</Label>
                 <div className="border-t border-gray-200 w-full"></div>
                 <p className="text-sm text-destructive">Once you delete your account, your account will be permanently deleted and you will not be able to recover it.</p>
-                <Button className="w-36 mt-2" variant="destructive">Delete Account</Button>
+                <Button className="w-36 mt-2 cursor-pointer" variant="destructive">Delete Account</Button>
             </div>
         </div>
     )

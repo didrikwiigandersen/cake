@@ -35,12 +35,17 @@ export async function signup(formData: FormData) {
     password: formData.get('password') as string,
     options: {
       emailRedirectTo: 'http://localhost:3000/settings/account',
+      data: {
+        name: formData.get('name') as string,
+        dob: formData.get('dob') as string,
+      }
     },
   }
 
   const { error } = await supabase.auth.signUp(data)
 
   if (error) {
+    console.log(error)
     redirect('/error')
   }
 

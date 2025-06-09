@@ -38,27 +38,29 @@ export function EmailSignUpForm({
             <div className="flex flex-col gap-6">
 
 
-              {/* Name Field
+              {/* Name Field */}
               <div className="grid gap-3">
                 <Label htmlFor="name">Name</Label>
+                <CardDescription>This will appear on your profile. It can be changed later.</CardDescription>
                 <Input
                   id="name"
+                  name="name"
                   type="text"
                   placeholder="Enter your name"
-                  
                 />
-              </div> */}
+              </div>
 
-              {/* Date of birth field
+              {/* Date of birth field */}
               <div className="grid gap-3">
                 <Label htmlFor="date-of-birth">Date of Birth</Label>
                 <Input
                   id="date-of-birth"
+                  name="dob"
                   type="date"
                   placeholder="Enter your date of birth"
-                  
+                  required
                 />
-              </div> */}
+              </div>
 
               {/* Email Field */}
               <div className="grid gap-3">
@@ -85,7 +87,7 @@ export function EmailSignUpForm({
                 required />
               </div>
 
-              {/* Confirm Password Field
+              {/* Confirm Password Field */}
               <div className="grid gap-3">
                 <div className="flex items-center">
                   <Label htmlFor="confirmPassword">Confirm Password</Label>
@@ -95,10 +97,7 @@ export function EmailSignUpForm({
                 type="password" 
                 placeholder="Confirm your password"
                  />        
-              </div> */}
-
-
-
+              </div>
 
             {/* Sign up button */}
               <div className="flex flex-col gap-3">

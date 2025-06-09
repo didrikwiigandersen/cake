@@ -67,6 +67,7 @@ export async function resetPassword(formData: FormData) {
   redirect('/auth/inbox-reset-password')
 }
 
+/* Update password: called from reset-password page when logged out */
 export async function updatePassword(formData: FormData) {
   const supabase = await createClient()
 
@@ -84,3 +85,18 @@ export async function updatePassword(formData: FormData) {
   revalidatePath('/', 'layout')
   redirect('/login')
 }
+
+/* Change password: called from settings/account page when logged in */
+export async function changePassword(formData: FormData) {
+  const supabase = await createClient()
+
+  const password = formData.get('password') as string
+
+  const { data, error } = await supabase.auth.updateUser({
+    password: password
+  })
+
+  console.log(data)
+  console.log("Password updated successfully!")
+}
+

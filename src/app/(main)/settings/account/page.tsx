@@ -4,9 +4,9 @@
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { changePassword } from "@/app/(auth)/login/actions";
 
 export default function AccountPage() {
-
     return (
         <div className="m-8 flex flex-col gap-12">
             {/* Change your email address */}
@@ -24,14 +24,22 @@ export default function AccountPage() {
             <div className="w-full flex flex-col gap-4">
                 <Label className="text-md">Change your password</Label>
                 <div className="border-t border-gray-200 w-full"></div>
-                <div className="flex flex-col gap-4">
-                    <form>
-                        <Input type="text" placeholder="Enter your current password" className="w-96 mt-2"></Input>
-                        <Input type="text" placeholder="Enter your new password" className="w-96 mt-2"></Input>
-                        <Button className="w-24 mt-2" variant="outline">Save</Button>
+                    <form action={changePassword} className="flex flex-col gap-4">
+                        <Input
+                            name="password"
+                            type="text" 
+                            placeholder="Enter your new password" 
+                            className="w-96"
+                        ></Input>
+                        <Input
+                            name="confirmPassword"
+                            type="text" 
+                            placeholder="Confirm your new password" 
+                            className="w-96"
+                        ></Input>
+                        <Button className="w-24" variant="outline">Save</Button>
                     </form>
                 </div>
-            </div>
 
             {/* Delete account */}
             <div className="w-full flex flex-col gap-4">

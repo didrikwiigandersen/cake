@@ -109,8 +109,7 @@ export default function SignUpForm({
                  </FormItem>
                )}
              />
-
-
+             
              {/* Birth Date Field */}
              <FormField
                control={form.control}

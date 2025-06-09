@@ -33,6 +33,9 @@ export async function signup(formData: FormData) {
   const data = {
     email: formData.get('email') as string,
     password: formData.get('password') as string,
+    options: {
+      emailRedirectTo: 'http://localhost:3000/settings/account',
+    },
   }
 
   const { error } = await supabase.auth.signUp(data)
@@ -42,7 +45,7 @@ export async function signup(formData: FormData) {
   }
 
   revalidatePath('/', 'layout')
-  redirect('/')
+  redirect('/auth/inbox') // redirectes to "check email" page
 }
 
 export async function resetPassword(formData: FormData) {

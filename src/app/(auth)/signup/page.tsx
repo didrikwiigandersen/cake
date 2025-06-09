@@ -1,7 +1,7 @@
 /* Signup page */
 
-import SignUpForm from "@/components/ui/authentication/sign-up";
+import { EmailSignUpForm } from "@/components/ui/authentication/email-sign-up-form";
 
 export default function SignupPage() {
-    return <SignUpForm />;
+    return <EmailSignUpForm />;
 }

@@ -7,10 +7,10 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import clsx from 'clsx';
+import { Bell } from 'lucide-react';
 
 const navLinks = [
     { name: 'Explore', label: 'Explore', href: '/explore' },
-    { name: 'Feed', label: 'Feed', href: '/feed' },
     { name: 'Events', label: 'Events', href: '/events/active' },
     { name: 'Tickets', label: 'Tickets', href: '/tickets' },
 ];
@@ -50,6 +50,13 @@ export default function LoggedINNav() {
                             </Link>
                         );
                     })}
+
+                    {/* Notifications */}
+                    <Link 
+                    href="/notifications" 
+                    className="px-3 py-2 text-sm text-zinc-900 transition-all duration-200 ease-in-out rounded-md">
+                        <Bell className="w-4 h-4" />
+                    </Link>
 
                     {/* Profile Section with Image and Name */}
                     <Link 

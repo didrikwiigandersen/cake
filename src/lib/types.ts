@@ -89,4 +89,17 @@ type UserAvatarGroupProps = {
     suffix?: string // e.g., "are going", "is going", or empty for host+links
 }
 
-export type { eventCardProps, UserAvatarGroupProps };
+
+
+
+
+/* Ticket */
+type Ticket = {
+  id: string,
+  url: string,
+  title: string,
+  type: string,
+  status: 'active' | 'inactive',
+}
+
+export type { eventCardProps, UserAvatarGroupProps, Ticket };

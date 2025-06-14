@@ -1,12 +1,69 @@
 /* Type definitions used throughout the app */
 
-// must update with more information
-type User = {
-    user_id: string
+/*
+User type:
+- id: string (UUID from auth.users)
+- name: string
+- image_url: string
+- type: UserTypes
+- urls: string[]
+*/
+
+export type User = {
+    id: string
     name: string
-    phone: string
-    profile_imgae_url: string
+    profile_img: string | null
+    type?: UserTypes
+    urls?: string[]
 }
+
+/**
+ * UserSettingsProfile extends User and adds the following fields:
+ * - email: string
+ * - date_of_birth: string
+ * - profile_img: string | null
+ * 
+ * Used in settings/profile page.
+ */
+export type UserSettingsProfile = User & {
+    date_of_birth: string
+}
+
+/**
+ * UserTypes
+ *
+ * User types are stored as strings in the database.
+ * This type is used to ensure that the user type is one of the allowed values.
+ */
+export const userTypes = [
+    {
+      value: "artist",
+      label: "Artist",
+    },
+    {
+      value: "venue",
+      label: "Venue",
+    },
+    {
+        value: "actor",
+        label: "Actor",
+    }
+  ] as const
+
+  // Union type for user types
+export type UserTypes = typeof userTypes[number]['value']
+
+
+
+
+
+
+
+
+
+
+
+
 
 type eventCardProps = {
     imageUrl: string
@@ -32,4 +89,4 @@ type UserAvatarGroupProps = {
     suffix?: string // e.g., "are going", "is going", or empty for host+links
 }
 
-export type { eventCardProps, User, UserAvatarGroupProps };
+export type { eventCardProps, UserAvatarGroupProps };

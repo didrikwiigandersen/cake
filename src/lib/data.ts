@@ -1,24 +1,38 @@
-/* Database connection */
+/* Util file used to fetch data */
 
-import postgres from "postgres";
-const sql = postgres(process.env.POSTGRES_URL!, { ssl: 'require' });
-import { User } from "@/lib/types";
+import { UserSettingsProfile } from "@/lib/types";
+import { createClient } from "@/utils/supabase/server";
 
-// import user data
-export async function getUser(id: string): Promise<User | null> {
+/*
+Returns user information displayed on the settings/profile page.
+
+@param {string} userId - The user's ID.
+@returns {Promise<User>} A promise that resolves to the user object.
+@throws {Error} If the database query fails or user not found.
+*/
+export async function getUserSettingsProfile(userId: string): Promise<UserSettingsProfile> {
     try {
-        const users = await sql<User[]>`SELECT * FROM users WHERE user_id = ${id}`;
-        console.log("[getUser] User fetched:", users);
-
-        // Destructure the array - postgres always returns an array
-        // If user found: users = [{name: "...", imageUrl: "..."}]
-        // If not found: users = []
-        const [user] = users; // Destructuring: gets first element or undefined
+        // Creates a fresh client for each request
+        const supabase = await createClient();
         
-        return user || null; // Return the user object or null if not found
+        const { data: user, error } = await supabase
+            .from('profiles')
+            .select('id, name, profile_img, type, urls, date_of_birth')
+            .eq('id', userId)
+            .single()
+
+        if (!user) {
+            throw new Error(`User not found with ID: ${userId}`);
+        }
+        return user;
     } catch (error) {
-        console.error("[getUser] Error fetching user:", error);
-        throw new Error("[getUser] Failed to fetch user");
+        console.error('Database error:', error);
+        throw error; // Re-throw the original error instead of masking it
     }
 }
+
+
+
+
+
 

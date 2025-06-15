@@ -4,8 +4,9 @@ import { useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { DateAndTimePicker } from "./date-and-time-picker";
-import AddressFinder from "./address-finder";
+import AddressFinder from "./find-address";
 import { Label } from "@radix-ui/react-label";
+import FindVenue from "./find-venue";
 
 export default function CreateEventForm() {
     const [title, setTitle] = useState("");
@@ -62,7 +63,17 @@ export default function CreateEventForm() {
 
                     {/* Repeats */}
 
+                    {/* Place */}
+                    <div className="flex flex-col gap-4">
+                        <Label className="text-md">Location</Label>
+                        <div className="border-t border-gray-200 w-full"></div>
+                    </div>
+                    
+                    
                     {/* Venue */}
+                    <div>
+                        <FindVenue />
+                    </div>
 
                     {/* Address */}
                     <div>

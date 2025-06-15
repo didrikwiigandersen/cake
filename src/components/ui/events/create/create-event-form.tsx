@@ -5,6 +5,7 @@ import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { DateAndTimePicker } from "./date-and-time-picker";
 import AddressFinder from "./address-finder";
+import { Label } from "@radix-ui/react-label";
 
 export default function CreateEventForm() {
     const [title, setTitle] = useState("");
@@ -30,6 +31,12 @@ export default function CreateEventForm() {
             <div className="flex">
                 {/* Left Side */}
                 <div className=" flex flex-col gap-6">
+
+                    <div className="flex flex-col gap-4">
+                        <Label className="text-md">Event Details</Label>
+                        <div className="border-t border-gray-200 w-full"></div>
+                    </div>
+
                     {/* Title */}
                     <Input 
                         type="text"

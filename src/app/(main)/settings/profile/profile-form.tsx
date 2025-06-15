@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { cn, parseDomainFromUrl } from "@/lib/utils"
-import { updateProfile, removeProfileImage } from "@/lib/actions"
+import { updateProfile, removeProfileImage } from "@/lib/profile/actions"
 import { toast } from "sonner"
 import {
   Command,

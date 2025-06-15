@@ -4,7 +4,7 @@ export default function CreateEventLayout({
     children: React.ReactNode;
   }) {
     return (
-        <div className="flex w-full justify-center">
+        <div className="flex w-full justify-center p-6">
             <div className="w-full max-w-6xl">
                 {children}
             </div>

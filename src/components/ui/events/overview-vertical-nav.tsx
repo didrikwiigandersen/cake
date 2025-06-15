@@ -206,15 +206,21 @@ export default function MainVerticalNav({ className }: MainVerticalNavProps) {
                 <div className="h-px w-full bg-muted my-4" />
                 
                 {/* Create Event Button */}
+                <Link 
+                  href="/events/create"
+                  className="w-full"
+                >
                 <Button 
-                  className="w-full justify-start gap-2 px-3 mb-2" 
+                  className="w-full justify-start gap-2 px-3 mb-2 cursor-pointer" 
                   variant="default"
                   size="sm"
                 >
                   <Plus className="w-4 h-4" />
                   Create Event
                 </Button>
-                
+                </Link>
+
+
                 {/* See Drafts Link */}
                 <Link 
                   href="/events/drafts"

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { DateAndTimePicker } from "./date-and-time-picker";
+import AddressFinder from "./address-finder";
 
 export default function CreateEventForm() {
     const [title, setTitle] = useState("");
@@ -57,6 +58,9 @@ export default function CreateEventForm() {
                     {/* Venue */}
 
                     {/* Address */}
+                    <div>
+                        <AddressFinder />
+                    </div>
                     
 
 

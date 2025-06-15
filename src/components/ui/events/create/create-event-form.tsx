@@ -54,11 +54,23 @@ export default function CreateEventForm() {
 
                     {/* Repeats */}
 
+                    {/* Venue */}
+
+                    {/* Address */}
+                    
+
 
                 </div>
 
                 {/* Right Side */}
                 <div className="bg-blue-500">
+
+                    {/* Image */}
+
+
+
+
+
                 </div>
             </div>
         </form>

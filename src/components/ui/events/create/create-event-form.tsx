@@ -7,6 +7,7 @@ import { DateAndTimePicker } from "./date-and-time-picker";
 import AddressFinder from "./find-address";
 import { Label } from "@radix-ui/react-label";
 import FindVenue from "./find-venue";
+import { Venue } from "@/lib/types";
 
 export default function CreateEventForm() {
     const [title, setTitle] = useState("");
@@ -14,6 +15,7 @@ export default function CreateEventForm() {
     const [endDate, setEndDate] = useState<Date | undefined>();
     const [startTime, setStartTime] = useState("09:00");
     const [endTime, setEndTime] = useState("17:00");
+    const [selectedVenue, setSelectedVenue] = useState<Venue | null>(null);
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
@@ -24,6 +26,7 @@ export default function CreateEventForm() {
             endDate,
             startTime,
             endTime,
+            venue: selectedVenue,
         });
     };
 
@@ -72,7 +75,10 @@ export default function CreateEventForm() {
                     
                     {/* Venue */}
                     <div>
-                        <FindVenue />
+                        <FindVenue 
+                            selectedVenue={selectedVenue}
+                            onVenueSelect={setSelectedVenue}
+                        />
                     </div>
 
                     {/* Address */}

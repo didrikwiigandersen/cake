@@ -53,17 +53,14 @@ export const userTypes = [
   // Union type for user types
 export type UserTypes = typeof userTypes[number]['value']
 
-
-
-
-
-
-
-
-
-
-
-
+/**
+ * Venue type for venue search functionality
+ */
+export type Venue = {
+    id: string
+    name: string
+    profile_img: string | null
+}
 
 type eventCardProps = {
     imageUrl: string

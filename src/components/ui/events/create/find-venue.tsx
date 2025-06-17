@@ -4,7 +4,7 @@ import { useState, useEffect, useCallback } from "react"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
-import { SearchIcon, X, MapPin } from "lucide-react"
+import { SearchIcon, X, MapPin, Info, Loader2 } from "lucide-react"
 import { findVenue } from "@/lib/event/actions"
 import { Venue } from "@/lib/types"
 import Image from "next/image"
@@ -106,8 +106,6 @@ export default function FindVenue({ selectedVenue: controlledSelectedVenue, onVe
     return (
         <div className="relative">
             <div className="flex flex-col gap-2">
-                <Label>Find Venue</Label>
-                <div className="text-sm text-muted-foreground">Search for a venue</div>
                 
                 {/* Selected Venue Display */}
                 {selectedVenue && (
@@ -160,7 +158,7 @@ export default function FindVenue({ selectedVenue: controlledSelectedVenue, onVe
                         {/* Loading indicator */}
                         {isLoading && (
                             <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
-                                <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-gray-900"></div>
+                                <Loader2 className="w-4 h-4 text-muted-foreground animate-spin" />
                             </div>
                         )}
                     </div>

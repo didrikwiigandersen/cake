@@ -8,6 +8,8 @@ import AddressFinder from "./find-address";
 import { Label } from "@radix-ui/react-label";
 import FindVenue from "./find-venue";
 import { Venue } from "@/lib/types";
+import { Info } from "lucide-react";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 
 export default function CreateEventForm() {
     const [title, setTitle] = useState("");
@@ -39,19 +41,17 @@ export default function CreateEventForm() {
                     <div className="flex flex-col gap-4">
                         <Label className="text-md">Event Details</Label>
                         <div className="border-t border-gray-200 w-full"></div>
-                    </div>
+                        
+                        {/* Title */}
+                        <Input 
+                            type="text"
+                            placeholder="Event title"
+                            className="w-full"
+                            value={title}
+                            onChange={(e) => setTitle(e.target.value)}
+                        />
 
-                    {/* Title */}
-                    <Input 
-                        type="text"
-                        placeholder="Event title"
-                        className="w-full"
-                        value={title}
-                        onChange={(e) => setTitle(e.target.value)}
-                    />
-
-                    {/* Date & Time */}
-                    <div>
+                        {/* Date & Time */}
                         <DateAndTimePicker 
                             startDate={startDate}
                             endDate={endDate}
@@ -70,21 +70,36 @@ export default function CreateEventForm() {
                     <div className="flex flex-col gap-4">
                         <Label className="text-md">Location</Label>
                         <div className="border-t border-gray-200 w-full"></div>
+                        
+                        {/* Address */}
+                        <AddressFinder />
                     </div>
                     
                     
                     {/* Venue */}
-                    <div>
+                    <div className="flex flex-col gap-4">
+                        <div className="flex items-center gap-2">
+                            <Label className="text-md">Find Venue</Label>
+                            <Popover>
+                                <PopoverTrigger asChild>
+                                    <Info className="w-4 h-4 text-muted-foreground cursor-pointer" />
+                                </PopoverTrigger>
+                                <PopoverContent className="w-80 text-sm">
+                                    <p>
+                                        Specify where the event will be held. The event will only be published when the venue accepts the event. Adding a venue puts the event on the venue's profile, increasing spread and visibility.
+                                    </p>
+                                </PopoverContent>
+                            </Popover>
+                        </div>
+                        <div className="border-t border-gray-200 w-full"></div>
+                        
                         <FindVenue 
                             selectedVenue={selectedVenue}
                             onVenueSelect={setSelectedVenue}
                         />
                     </div>
 
-                    {/* Address */}
-                    <div>
-                        <AddressFinder />
-                    </div>
+
                     
 
 

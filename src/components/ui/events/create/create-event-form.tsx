@@ -10,6 +10,7 @@ import FindVenue from "./find-venue";
 import { Venue } from "@/lib/types";
 import { Info } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import TextEditor from "@/components/ui/events/create/editor/text-editor";
 
 export default function CreateEventForm() {
     const [title, setTitle] = useState("");
@@ -72,7 +73,7 @@ export default function CreateEventForm() {
                         <div className="border-t border-gray-200 w-full"></div>
                         
                         {/* Address */}
-                        <AddressFinder />
+                        {/* <AddressFinder /> */}
                     </div>
                     
                     
@@ -97,6 +98,17 @@ export default function CreateEventForm() {
                             selectedVenue={selectedVenue}
                             onVenueSelect={setSelectedVenue}
                         />
+                    </div>
+
+
+                    {/* Description */}
+                    <div className="flex flex-col gap-4">
+                        <div className="flex items-center gap-2">
+                            <Label className="text-md">Description</Label>
+                        </div>
+                        <div className="border-t border-gray-200 w-full"></div>
+                        
+                        <TextEditor/>
                     </div>
 
 

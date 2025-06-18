@@ -34,6 +34,7 @@ export default function TextEditor() {
     return (
         <div className="flex flex-col gap-4">
             <div className="flex gap-4">
+                {/* Bold */}
                 <Button
                     variant={editor?.isActive('bold') ? 'default' : 'secondary'}
                     size="sm"
@@ -43,6 +44,7 @@ export default function TextEditor() {
                     Bold
                 </Button>
 
+                {/* Italic */}
                 <Button
                     variant={editor?.isActive('italic') ? 'default' : 'secondary'}
                     size="sm"
@@ -53,6 +55,7 @@ export default function TextEditor() {
                 </Button>
 
 
+                {/* Underline */}
                 <Button
                     variant={editor?.isActive('underline') ? 'default' : 'secondary'}
                     size="sm"
@@ -61,6 +64,16 @@ export default function TextEditor() {
                 >
                     Underline
                 </Button>
+
+                {/* Font Size */}
+
+                {/* Link Popover */}
+
+
+
+
+
+
             </div>
             <EditorContent editor={editor} />
         </div>

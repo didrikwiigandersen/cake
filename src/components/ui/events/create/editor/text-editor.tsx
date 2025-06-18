@@ -3,6 +3,7 @@
 import { useEditor, EditorContent } from '@tiptap/react'
 
 import StarterKit from '@tiptap/starter-kit'
+import Underline from '@tiptap/extension-underline'
 import { Button } from '@/components/ui/button'
 
 export default function TextEditor() {
@@ -17,7 +18,8 @@ export default function TextEditor() {
             codeBlock: false,
             hardBreak: false,
             code: false,
-           })
+           }),
+           Underline
         ],
         content: '<p>Describe your event...</p>',
         autofocus: true,
@@ -50,7 +52,7 @@ export default function TextEditor() {
                     Italic
                 </Button>
 
-{/* 
+
                 <Button
                     variant={editor?.isActive('underline') ? 'default' : 'secondary'}
                     size="sm"
@@ -58,7 +60,7 @@ export default function TextEditor() {
                     className="w-fit"
                 >
                     Underline
-                </Button> */}
+                </Button>
             </div>
             <EditorContent editor={editor} />
         </div>

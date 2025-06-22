@@ -11,6 +11,8 @@ import { Venue } from "@/lib/types";
 import { Info } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import TextEditor from "@/components/ui/events/create/editor/text-editor";
+import TextEditor2 from "./editor/text-editor-2";
+import { Button } from "@/components/ui/button";
 
 export default function CreateEventForm() {
     const [title, setTitle] = useState("");
@@ -108,7 +110,7 @@ export default function CreateEventForm() {
                         </div>
                         <div className="border-t border-gray-200 w-full"></div>
                         
-                        <TextEditor/>
+                        <TextEditor2/>
                     </div>
 
 
@@ -118,15 +120,18 @@ export default function CreateEventForm() {
                 </div>
 
                 {/* Right Side */}
-                <div className="bg-blue-500">
+                <div className="bg-blue-500 w-1/2">
 
                     {/* Image */}
-
-
-
-
-
+                    <div className="bg-red-500">
+                        <h1>Image</h1>
+                    </div>
                 </div>
+            </div>
+
+            {/* Submit event */}
+            <div className="flex justify-end mt-4">
+                <Button>Create Event</Button>
             </div>
         </form>
     );

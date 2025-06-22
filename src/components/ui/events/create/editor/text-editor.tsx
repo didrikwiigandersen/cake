@@ -5,6 +5,7 @@ import { useEditor, EditorContent } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
 import Underline from '@tiptap/extension-underline'
 import { Button } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
 
 export default function TextEditor() {
 
@@ -26,7 +27,7 @@ export default function TextEditor() {
         injectCSS: false,
         editorProps: {
             attributes: {
-                class: 'border-none focus:outline-none'
+                class: 'border-none focus:outline-none min-h-[100px] px-3 py-2'
             }
         }
     })
@@ -67,15 +68,20 @@ export default function TextEditor() {
 
                 {/* Font Size */}
 
+                
+
                 {/* Link Popover */}
 
 
 
-
-
-
             </div>
-            <EditorContent editor={editor} />
+            <div className={cn(
+                "border-input flex w-full rounded-md border bg-transparent shadow-xs transition-[color,box-shadow]",
+                "focus-within:border-ring focus-within:ring-ring/50 focus-within:ring-[3px]",
+                "dark:bg-input/30"
+            )}>
+                <EditorContent editor={editor} className="w-full" />
+            </div>
         </div>
     )
 }

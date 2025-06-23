@@ -14,6 +14,9 @@ import TextEditor from "@/components/ui/events/create/editor/text-editor";
 import TextEditor2 from "./editor/text-editor-2";
 import { Button } from "@/components/ui/button";
 
+
+import { createEvent } from "@/lib/event/actions";
+
 export default function CreateEventForm() {
     const [title, setTitle] = useState("");
     const [startDate, setStartDate] = useState<Date | undefined>();
@@ -22,21 +25,9 @@ export default function CreateEventForm() {
     const [endTime, setEndTime] = useState("17:00");
     const [selectedVenue, setSelectedVenue] = useState<Venue | null>(null);
 
-    const handleSubmit = (e: React.FormEvent) => {
-        e.preventDefault();
-        // Handle form submission
-        console.log({
-            title,
-            startDate,
-            endDate,
-            startTime,
-            endTime,
-            venue: selectedVenue,
-        });
-    };
 
     return (
-        <form onSubmit={handleSubmit}>
+        <form action={createEvent}>
             <div className="flex">
                 {/* Left Side */}
                 <div className=" flex flex-col gap-6">
@@ -48,9 +39,10 @@ export default function CreateEventForm() {
                         {/* Title */}
                         <Input 
                             type="text"
+                            name="title"
                             placeholder="Event title"
                             className="w-full"
-                            value={title}
+                            defaultValue={title}
                             onChange={(e) => setTitle(e.target.value)}
                         />
 
@@ -96,6 +88,10 @@ export default function CreateEventForm() {
                         </div>
                         <div className="border-t border-gray-200 w-full"></div>
                         
+                        {/* Hidden inputs for venue and location */}
+                        <input type="hidden" name="venue" value={selectedVenue?.id || ''} />
+                        <input type="hidden" name="location" value="" />
+                        
                         <FindVenue 
                             selectedVenue={selectedVenue}
                             onVenueSelect={setSelectedVenue}
@@ -109,6 +105,9 @@ export default function CreateEventForm() {
                             <Label className="text-md">Description</Label>
                         </div>
                         <div className="border-t border-gray-200 w-full"></div>
+                        
+                        {/* Hidden input for description */}
+                        <input type="hidden" name="description" value="" />
                         
                         <TextEditor2/>
                     </div>

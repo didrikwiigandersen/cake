@@ -62,6 +62,32 @@ export type Venue = {
     profile_img: string | null
 }
 
+
+
+/**
+ * Event type for holding event data
+ */
+export type EventData = {
+  title: String,
+  start_date: Date,
+  end_date: Date,
+  start_time: String,
+  end_time: String,
+  location: String
+  venue: String,
+  description: String,
+}
+
+
+
+
+
+
+
+
+
+
+
 type eventCardProps = {
     imageUrl: string
     host: User

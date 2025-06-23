@@ -70,6 +70,18 @@ export function DateAndTimePicker({
 
   return (
     <div className="flex gap-4">
+      {/* Hidden inputs for form submission */}
+      <input 
+        type="hidden" 
+        name="start_date" 
+        value={currentStartDate ? currentStartDate.toISOString().split('T')[0] : ''} 
+      />
+      <input 
+        type="hidden" 
+        name="end_date" 
+        value={currentEndDate ? currentEndDate.toISOString().split('T')[0] : ''} 
+      />
+
       {/* Start Date */}
       <div className="flex flex-col gap-2">
         <Popover open={startDateOpen} onOpenChange={setStartDateOpen}>
@@ -102,6 +114,7 @@ export function DateAndTimePicker({
         <Input
           type="text"
           id="start-time"
+          name="start_time"
           value={currentStartTime}
           onChange={(e) => handleStartTimeChange(e.target.value)}
           className="w-16"
@@ -147,6 +160,7 @@ export function DateAndTimePicker({
         <Input
           type="text"
           id="end-time"
+          name="end_time"
           value={currentEndTime}
           onChange={(e) => handleEndTimeChange(e.target.value)}
           className="w-16"

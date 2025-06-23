@@ -37,14 +37,14 @@ export async function findVenue(search: string) {
 */
 
 const eventSchema = z.object({ // ADD MORE FIELDS HERE
-    title: z.string().min(1),
+    title: z.string().min(1, "Event title is required"),
     start_date: z.string(),
     end_date: z.string(), 
     start_time: z.string(),
     end_time: z.string(),
     venue: z.string(),
     location: z.string(),
-    description: z.string(),
+    description: z.string().min(1, "Event description is required"),
     image_url: z.string().optional(),
 })
 
@@ -52,7 +52,7 @@ const eventSchema = z.object({ // ADD MORE FIELDS HERE
 
 export async function createEvent(formData: FormData) {
     try {
-        // Default values for testing
+        // Default values for testing dates
         const today = new Date();
         const tomorrow = new Date(today);
         tomorrow.setDate(tomorrow.getDate() + 1);
@@ -60,7 +60,8 @@ export async function createEvent(formData: FormData) {
         const defaultStartDate = today.toISOString().split('T')[0]; // YYYY-MM-DD format
         const defaultEndDate = tomorrow.toISOString().split('T')[0];
 
-        const { title, start_date, end_date, start_time, end_time, venue, location, description } = eventSchema.parse( {
+        // Parse and validate form data
+        const { title, start_date, end_date, start_time, end_time, venue, location, description } = eventSchema.parse({
             title: formData.get('title') || 'Test Event',
             start_date: formData.get('start_date') || defaultStartDate,
             end_date: formData.get('end_date') || defaultEndDate,
@@ -68,8 +69,14 @@ export async function createEvent(formData: FormData) {
             end_time: formData.get('end_time') || '23:00',
             venue: formData.get('venue') || '',
             location: formData.get('location') || 'Test Location',
-            description: formData.get('description') || 'This is a test event description.',
+            description: formData.get('description') as string, // This will now be HTML from the rich text editor
         });
+
+        // Validate that the description isn't just empty HTML tags
+        const descriptionText = description.replace(/<[^>]*>/g, '').trim(); // Strip HTML tags for validation
+        if (!descriptionText) {
+            return { success: false, error: 'Event description is required. Please add a description.' }
+        }
 
         // Get image file from form data
         const image = formData.get('image') as File | null
@@ -114,7 +121,7 @@ export async function createEvent(formData: FormData) {
                 start: startTimestamp,
                 end: endTimestamp,
                 venue: venue || null, // The selected venue's user ID
-                description
+                description // This is now HTML content from the rich text editor
             })
             .select('id')
             .single()
@@ -178,6 +185,11 @@ export async function createEvent(formData: FormData) {
         revalidatePath('/events/create')
         //redirect('/explore')
     } catch (error) {
+        if (error instanceof z.ZodError) {
+            const errorMessage = error.errors.map(e => e.message).join(', ')
+            return { success: false, error: `Validation error: ${errorMessage}` }
+        }
+        
         console.error('Error creating event:', error)
         return { success: false, error: 'An unexpected error occurred. Please try again.' }
     }

@@ -11,7 +11,7 @@ import { Venue } from "@/lib/types";
 import { Info, Upload, X, Loader2 } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import TextEditor from "@/components/ui/events/create/editor/text-editor";
-import TextEditor2 from "./editor/text-editor-2";
+import TextEditor2, { TextEditor2Ref } from "./editor/text-editor-2";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import Image from "next/image";
@@ -25,6 +25,10 @@ export default function CreateEventForm() {
     const [startTime, setStartTime] = useState("09:00");
     const [endTime, setEndTime] = useState("17:00");
     const [selectedVenue, setSelectedVenue] = useState<Venue | null>(null);
+    
+    // Description state for the rich text editor
+    const [description, setDescription] = useState("");
+    const editorRef = useRef<TextEditor2Ref>(null);
     
     // Image upload states
     const [selectedImage, setSelectedImage] = useState<string | null>(null);
@@ -74,6 +78,11 @@ export default function CreateEventForm() {
         }
     }
 
+    // Handle description change from editor
+    const handleDescriptionChange = (html: string) => {
+        setDescription(html)
+    }
+
     // Handle form submission
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault()
@@ -84,12 +93,25 @@ export default function CreateEventForm() {
             toast.error('An event image is required. Please select an image.')
             return
         }
+
+        // Get the latest HTML content from the editor
+        const editorHTML = editorRef.current?.getHTML() || ''
+        
+        // Better validation: Extract text content and check if it's meaningful
+        const textContent = editorHTML.replace(/<[^>]*>/g, '').trim()
+        const hasRealContent = textContent.length > 0
+        
+        if (!editorHTML || !hasRealContent) {
+            toast.error('Event description is required. Please add a description.')
+            return
+        }
         
         setIsUploading(true)
 
         try {
-            // Add selected file
+            // Add selected file and description
             formData.set('image', selectedFile)
+            formData.set('description', editorHTML)
 
             const result = await createEvent(formData)
             
@@ -186,14 +208,18 @@ export default function CreateEventForm() {
                     {/* Description */}
                     <div className="flex flex-col gap-4">
                         <div className="flex items-center gap-2">
-                            <Label className="text-md">Description</Label>
+                            <Label className="text-md">Description <span className="text-red-500">*</span></Label>
                         </div>
                         <div className="border-t border-gray-200 w-full"></div>
                         
-                        {/* Hidden input for description */}
-                        <input type="hidden" name="description" value="" />
+                        {/* Hidden input for description - will be populated by the editor */}
+                        <input type="hidden" name="description" value={description} />
                         
-                        <TextEditor2/>
+                        <TextEditor2 
+                            ref={editorRef}
+                            onChange={handleDescriptionChange}
+                            placeholder="Describe your event in detail..."
+                        />
                     </div>
 
 

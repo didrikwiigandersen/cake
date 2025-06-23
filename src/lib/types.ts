@@ -75,7 +75,7 @@ export type EventData = {
   end_time: String,
   location: String
   venue: String,
-  description: String,
+  description: String, // HTML content from rich text editor
 }
 
 

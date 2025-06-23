@@ -6,6 +6,7 @@ import { EventData } from "../types"
 import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
 import { z } from "zod"
+import { uploadEventImage } from "@/utils/event/update"
 
 export async function findVenue(search: string) {
     try {
@@ -44,6 +45,7 @@ const eventSchema = z.object({ // ADD MORE FIELDS HERE
     venue: z.string(),
     location: z.string(),
     description: z.string(),
+    image_url: z.string().optional(),
 })
 
 //const CreateEvent = eventSchema.omit({ id: true })
@@ -69,6 +71,26 @@ export async function createEvent(formData: FormData) {
             description: formData.get('description') || 'This is a test event description.',
         });
 
+        // Get image file from form data
+        const image = formData.get('image') as File | null
+
+        // Validate that image is provided (required)
+        if (!image || image.size === 0) {
+            return { success: false, error: 'An event image is required. Please select an image.' }
+        }
+
+        // Validate image properties
+        const maxSize = 5 * 1024 * 1024 // 5MB
+        const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp', 'image/avif']
+
+        if (image.size > maxSize) {
+            return { success: false, error: 'Image file size must be less than 5MB' }
+        }
+
+        if (!allowedTypes.includes(image.type)) {
+            return { success: false, error: 'Only JPEG, PNG, WebP, and AVIF image files are allowed' }
+        }
+
         // Combine date and time into timestampz format
         const startTimestamp = new Date(`${start_date}T${start_time}:00`).toISOString();
         const endTimestamp = new Date(`${end_date}T${end_time}:00`).toISOString();
@@ -80,9 +102,11 @@ export async function createEvent(formData: FormData) {
 
         if (authError) {
             console.error('Error getting user:', authError);
+            return { success: false, error: 'Authentication failed' }
         }        
 
-        const { data, error } = await supabase
+        // Insert event first to get the event ID
+        const { data: eventData, error: eventError } = await supabase
             .from('events')
             .insert({
                 creator: user?.id, // The logged-in user who created the event
@@ -92,20 +116,69 @@ export async function createEvent(formData: FormData) {
                 venue: venue || null, // The selected venue's user ID
                 description
             })
+            .select('id')
+            .single()
         
-        if (error) {
-            console.error('Error creating event:', error)
-            // In case of error, redirect back to form
-            redirect('/events/create')
-            return
+        if (eventError) {
+            console.error('Error creating event:', eventError)
+            return { success: false, error: 'Failed to create event. Please try again.' }
+        }
+
+        let imageUrl: string | undefined
+
+        // Handle image upload (required)
+        if (eventData?.id) {
+            const uploadResult = await uploadEventImage(image, eventData.id)
+            
+            if (!uploadResult.success) {
+                // Image upload failed - delete the created event to maintain consistency
+                console.error('Image upload failed, rolling back event creation')
+                
+                const { error: deleteError } = await supabase
+                    .from('events')
+                    .delete()
+                    .eq('id', eventData.id)
+                
+                if (deleteError) {
+                    console.error('Failed to rollback event creation:', deleteError)
+                }
+                
+                return { success: false, error: uploadResult.error || 'Failed to upload image. Please try again.' }
+            }
+            
+            imageUrl = uploadResult.imageUrl
+            
+            // Update event with image URL
+            const { error: updateError } = await supabase
+                .from('events')
+                .update({ image_url: imageUrl })
+                .eq('id', eventData.id)
+            
+            if (updateError) {
+                console.error('Error updating event with image URL:', updateError)
+                
+                // Clean up: delete the uploaded image and event
+                if (imageUrl) {
+                    const urlParts = imageUrl.split('/events/')
+                    if (urlParts.length > 1) {
+                        const filePath = urlParts[1]
+                        await supabase.storage.from('events').remove([filePath])
+                    }
+                }
+                
+                await supabase
+                    .from('events')
+                    .delete()
+                    .eq('id', eventData.id)
+                
+                return { success: false, error: 'Failed to save image URL. Please try again.' }
+            }
         }
 
         revalidatePath('/events/create')
-        redirect('/events')
+        //redirect('/explore')
     } catch (error) {
         console.error('Error creating event:', error)
-        // In a real app, you might want to handle errors differently
-        // For now, we'll just redirect back to the form
-        redirect('/events/create')
+        return { success: false, error: 'An unexpected error occurred. Please try again.' }
     }
 }

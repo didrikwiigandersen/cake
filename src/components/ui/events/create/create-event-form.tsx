@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { DateAndTimePicker } from "./date-and-time-picker";
@@ -8,12 +8,13 @@ import AddressFinder from "./find-address";
 import { Label } from "@radix-ui/react-label";
 import FindVenue from "./find-venue";
 import { Venue } from "@/lib/types";
-import { Info } from "lucide-react";
+import { Info, Upload, X, Loader2 } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import TextEditor from "@/components/ui/events/create/editor/text-editor";
 import TextEditor2 from "./editor/text-editor-2";
 import { Button } from "@/components/ui/button";
-
+import { toast } from "sonner";
+import Image from "next/image";
 
 import { createEvent } from "@/lib/event/actions";
 
@@ -24,10 +25,93 @@ export default function CreateEventForm() {
     const [startTime, setStartTime] = useState("09:00");
     const [endTime, setEndTime] = useState("17:00");
     const [selectedVenue, setSelectedVenue] = useState<Venue | null>(null);
+    
+    // Image upload states
+    const [selectedImage, setSelectedImage] = useState<string | null>(null);
+    const [selectedFile, setSelectedFile] = useState<File | null>(null);
+    const [isUploading, setIsUploading] = useState(false);
+    const fileInputRef = useRef<HTMLInputElement>(null);
 
+    // Handle image selection (preview only, no upload)
+    const handleImageSelect = (event: React.ChangeEvent<HTMLInputElement>) => {
+        const file = event.target.files?.[0]
+        if (!file) return
+
+        // Client-side validation
+        const maxSize = 5 * 1024 * 1024 // 5MB
+        const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp', 'image/avif']
+
+        if (file.size > maxSize) {
+            toast.error('File size must be less than 5MB')
+            return
+        }
+
+        if (!allowedTypes.includes(file.type)) {
+            toast.error('Only JPEG, PNG, WebP, and AVIF files are allowed')
+            return
+        }
+
+        // Store file and show preview
+        setSelectedFile(file)
+        const reader = new FileReader()
+        reader.onload = (e) => {
+            setSelectedImage(e.target?.result as string)
+        }
+        reader.readAsDataURL(file)
+    }
+
+    // Trigger file input
+    const triggerFileInput = () => {
+        fileInputRef.current?.click()
+    }
+
+    // Handle removing selected image
+    const handleRemoveImage = () => {
+        setSelectedImage(null)
+        setSelectedFile(null)
+        if (fileInputRef.current) {
+            fileInputRef.current.value = ''
+        }
+    }
+
+    // Handle form submission
+    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault()
+        const formData = new FormData(e.currentTarget)
+        
+        // Client-side validation: Image is required
+        if (!selectedFile) {
+            toast.error('An event image is required. Please select an image.')
+            return
+        }
+        
+        setIsUploading(true)
+
+        try {
+            // Add selected file
+            formData.set('image', selectedFile)
+
+            const result = await createEvent(formData)
+            
+            // Handle server-side validation errors
+            if (result && !result.success) {
+                toast.error(result.error)
+                return
+            }
+            
+            // If we get here, the action either succeeded (redirected) or failed without returning
+            // The redirect should happen automatically if successful
+            
+        } catch (error) {
+            console.error('Form submission error:', error)
+            toast.error('An unexpected error occurred')
+        } finally {
+            setIsUploading(false)
+        }
+    }
 
     return (
-        <form action={createEvent}>
+        <form onSubmit={handleSubmit}>
             <div className="flex">
                 {/* Left Side */}
                 <div className=" flex flex-col gap-6">
@@ -119,18 +203,76 @@ export default function CreateEventForm() {
                 </div>
 
                 {/* Right Side */}
-                <div className="bg-blue-500 w-1/2">
-
-                    {/* Image */}
-                    <div className="bg-red-500">
-                        <h1>Image</h1>
+                <div className="w-1/2 ml-12">
+                    {/* Event Image Upload */}
+                    <div className="flex flex-col gap-4">
+                        <Label className="text-md">Event Image <span className="text-red-500">*</span></Label>
+                        <div className="border-t border-gray-200 w-full"></div>
+                        <p className="text-muted-foreground text-sm">An event image is required. Maximum 5MB.</p>
+                        
+                        {/* Hidden file input */}
+                        <input
+                            ref={fileInputRef}
+                            type="file"
+                            accept="image/jpeg,image/jpg,image/png,image/webp,image/avif"
+                            onChange={handleImageSelect}
+                            disabled={isUploading}
+                            className="hidden"
+                        />
+                        
+                        {/* Image upload area */}
+                        <div className="w-full max-w-md">
+                            <div 
+                                onClick={!isUploading ? triggerFileInput : undefined}
+                                className={`relative transition-opacity ${!isUploading ? 'cursor-pointer hover:opacity-80' : 'cursor-not-allowed opacity-60'}`}
+                            >
+                                {selectedImage ? (
+                                    <div className="relative w-full aspect-square rounded-md overflow-hidden">
+                                        <Image 
+                                            src={selectedImage} 
+                                            alt="Event Image" 
+                                            fill
+                                            className="object-cover"
+                                        />
+                                        {/* Remove button */}
+                                        <button
+                                            type="button"
+                                            onClick={(e) => {
+                                                e.stopPropagation()
+                                                handleRemoveImage()
+                                            }}
+                                            className="absolute top-2 right-2 w-8 h-8 bg-black/50 rounded-full flex items-center justify-center text-white hover:bg-black/70 transition-colors cursor-pointer"
+                                        >
+                                            <X className="w-4 h-4" />
+                                        </button>
+                                    </div>
+                                ) : (
+                                    <div className="bg-muted/40 rounded-md aspect-square flex flex-col items-center justify-center gap-2 p-6 border border-dashed border-muted-foreground">
+                                        <Upload className={`w-8 h-8 text-muted-foreground ${isUploading ? 'animate-pulse' : ''}`} />
+                                        <p className="text-sm text-muted-foreground text-center">
+                                            {isUploading ? 'Uploading...' : 'Upload event image'}
+                                        </p>
+                                        <p className="text-xs text-red-500 text-center">Required</p>
+                                    </div>
+                                )}
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
 
             {/* Submit event */}
             <div className="flex justify-end mt-4">
-                <Button>Create Event</Button>
+                <Button type="submit" disabled={isUploading} className={`${!isUploading ? 'cursor-pointer' : 'cursor-not-allowed'}`}>
+                    {isUploading ? (
+                        <>
+                            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                            Creating...
+                        </>
+                    ) : (
+                        'Create Event'
+                    )}
+                </Button>
             </div>
         </form>
     );

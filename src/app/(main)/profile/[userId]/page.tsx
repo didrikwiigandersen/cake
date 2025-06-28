@@ -9,8 +9,9 @@ import { Link2 } from "lucide-react";
 import HorizontalEvent from "@/components/ui/profile/horizontal-event";
 import { useState, useEffect } from "react";
 
-import { getProfileData } from "@/lib/profile/actions";
+import { getProfileData, getActiveEvents, getPastEvents } from "@/lib/profile/actions";
 import { formatUrlsForDisplay } from "@/utils/profile/user-profile";
+import { ProfileEventData } from "@/lib/types";
 
 interface ProfileData {
     id: string;
@@ -23,7 +24,10 @@ interface ProfileData {
 export default function ProfilePage({ params }: { params: Promise<{ userId: string }> }) {
     const [activeTab, setActiveTab] = useState<"current" | "past">("current");
     const [profileData, setProfileData] = useState<ProfileData | null>(null);
+    const [activeEvents, setActiveEvents] = useState<ProfileEventData[]>([]);
+    const [pastEvents, setPastEvents] = useState<ProfileEventData[]>([]);
     const [loading, setLoading] = useState(true);
+    const [eventsLoading, setEventsLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
     const [userId, setUserId] = useState<string | null>(null);
 
@@ -45,6 +49,10 @@ export default function ProfilePage({ params }: { params: Promise<{ userId: stri
                 } else {
                     setProfileData(result.data);
                 }
+
+                // Fetch active events
+                await fetchActiveEvents(currentUserId);
+                
             } catch (err) {
                 setError('Failed to fetch profile data');
             } finally {
@@ -54,6 +62,46 @@ export default function ProfilePage({ params }: { params: Promise<{ userId: stri
 
         initializeAndFetchData();
     }, [params]);
+
+    const fetchActiveEvents = async (userId: string) => {
+        try {
+            setEventsLoading(true);
+            const result = await getActiveEvents(userId, 5, 0);
+            if (result.error) {
+                console.error('Error fetching active events:', result.error);
+            } else {
+                setActiveEvents(result.data || []);
+            }
+        } catch (error) {
+            console.error('Failed to fetch active events:', error);
+        } finally {
+            setEventsLoading(false);
+        }
+    };
+
+    const fetchPastEvents = async (userId: string) => {
+        try {
+            setEventsLoading(true);
+            const result = await getPastEvents(userId, 5, 0);
+            if (result.error) {
+                console.error('Error fetching past events:', result.error);
+            } else {
+                setPastEvents(result.data || []);
+            }
+        } catch (error) {
+            console.error('Failed to fetch past events:', error);
+        } finally {
+            setEventsLoading(false);
+        }
+    };
+
+    const handleTabChange = async (tab: "current" | "past") => {
+        setActiveTab(tab);
+        
+        if (tab === "past" && pastEvents.length === 0 && userId) {
+            await fetchPastEvents(userId);
+        }
+    };
 
     if (loading) {
         return (
@@ -137,7 +185,7 @@ export default function ProfilePage({ params }: { params: Promise<{ userId: stri
                 {/* Tab headers */}
                 <div className="flex gap-8 mb-12">
                     <button
-                        onClick={() => setActiveTab("current")}
+                        onClick={() => handleTabChange("current")}
                         className={`text-3xl transition-opacity duration-200 ${
                             activeTab === "current" ? "opacity-100" : "opacity-50"
                         }`}
@@ -145,7 +193,7 @@ export default function ProfilePage({ params }: { params: Promise<{ userId: stri
                         My events
                     </button>
                     <button
-                        onClick={() => setActiveTab("past")}
+                        onClick={() => handleTabChange("past")}
                         className={`text-3xl transition-opacity duration-200 ${
                             activeTab === "past" ? "opacity-100" : "opacity-50"
                         }`}
@@ -156,25 +204,35 @@ export default function ProfilePage({ params }: { params: Promise<{ userId: stri
 
                 {/* Events content */}
                 <div className="flex flex-col gap-8">
-                    {activeTab === "current" ? (
-                        <>
-                            <HorizontalEvent />
-                            <HorizontalEvent />
-                            <HorizontalEvent />
-                            <HorizontalEvent />
-                        </>
+                    {eventsLoading ? (
+                        <div className="flex justify-center py-8">
+                            <div>Loading events...</div>
+                        </div>
                     ) : (
                         <>
-                            {/* Past events - you can replace these with actual past event data */}
-                            <div className="opacity-75">
-                                <HorizontalEvent />
-                            </div>
-                            <div className="opacity-75">
-                                <HorizontalEvent />
-                            </div>
-                            <div className="opacity-75">
-                                <HorizontalEvent />
-                            </div>
+                            {activeTab === "current" ? (
+                                activeEvents.length > 0 ? (
+                                    activeEvents.map((event) => (
+                                        <HorizontalEvent key={event.id} event={event} />
+                                    ))
+                                ) : (
+                                    <div className="text-center py-8 text-muted-foreground">
+                                        No active events found
+                                    </div>
+                                )
+                            ) : (
+                                pastEvents.length > 0 ? (
+                                    pastEvents.map((event) => (
+                                        <div key={event.id} className="opacity-75">
+                                            <HorizontalEvent event={event} />
+                                        </div>
+                                    ))
+                                ) : (
+                                    <div className="text-center py-8 text-muted-foreground">
+                                        No past events found
+                                    </div>
+                                )
+                            )}
                         </>
                     )}
                 </div>

@@ -78,6 +78,34 @@ export type EventData = {
   description: String, // HTML content from rich text editor
 }
 
+/**
+ * Data for event card shown on profile page
+ */
+export type EventCardData = {
+    imageUrl: string
+    title: string
+    date: string
+    time: string
+    venue?: string
+    city: string 
+    totalGoing: number
+    priceMin: number
+    priceMax?: number  
+    currency: 'NOK' | 'DDK' | 'SEK' | 'USD' | 'EUR' // Change if better options are found
+}
+
+/**
+ * Profile event data - for events displayed on profile page
+ */
+export type ProfileEventData = {
+    id: string
+    title: string
+    start: string // ISO timestamp
+    end: string // ISO timestamp  
+    image_url: string // Always present since events require images
+    venue?: string // venue name if available
+}
+
 
 
 

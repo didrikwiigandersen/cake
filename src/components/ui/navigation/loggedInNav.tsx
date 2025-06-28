@@ -6,8 +6,11 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
+import { useState } from 'react';
 import clsx from 'clsx';
-import { Bell } from 'lucide-react';
+import { Bell, Search } from 'lucide-react';
+import { Input } from '../input';
+import { SearchPopup } from '../search/search-popup';
 
 const navLinks = [
     { name: 'Explore', label: 'Explore', href: '/explore' },
@@ -17,6 +20,8 @@ const navLinks = [
 
 export default function LoggedINNav() {
     const pathname = usePathname();
+    const [searchOpen, setSearchOpen] = useState(false);
+    
     return (
         <nav className="w-full border-b bg-white" aria-label="Navigation bar">
             <div className="container mx-auto flex h-16 items-center justify-between px-4">
@@ -50,6 +55,15 @@ export default function LoggedINNav() {
                             </Link>
                         );
                     })}
+
+                    {/* Search */}
+                    <button 
+                        onClick={() => setSearchOpen(true)}
+                        className="px-3 py-2 text-sm text-zinc-900 transition-all duration-200 ease-in-out rounded-md cursor-pointer"
+                        aria-label="Search"
+                    >
+                        <Search className="w-4 h-4" />
+                    </button>
 
                     {/* Notifications */}
                     <Link 
@@ -85,6 +99,9 @@ export default function LoggedINNav() {
                     </Link>
                 </div>
             </div>
+            
+            {/* Search Popup */}
+            <SearchPopup open={searchOpen} onOpenChange={setSearchOpen} />
         </nav>
     )
 }

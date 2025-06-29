@@ -4,6 +4,7 @@
  */
 
 import Image from 'next/image'
+import { Badge } from '@/components/ui/badge'
 
 export default function EventPage() {
     return (
@@ -26,12 +27,12 @@ export default function EventPage() {
             </div>
 
             {/* Right side */}
-            <div className="w-2/3 flex flex-col pl-6">
+            <div className="w-2/3 flex flex-col pl-12">
                 {/* Title and date*/}
                 <div className="flex flex-col gap-2">
                     {/* Title */}
                     <h1 className="scroll-m-20 text-4xl font-extrabold tracking-tight text-balance break-words">
-                        Taxing Laughter: The Joke Tax Chronicles
+                        Ferreck Dawn at the Warehouse
                     </h1>
 
                     {/* Date */}
@@ -39,12 +40,21 @@ export default function EventPage() {
                         Saturday, 28th of June 2025
                     </h4>
 
+                    {/* Location */}
+                    <p className="leading-7 text-muted-foreground">
+                        Oslo, Norway
+                    </p>
                 </div>
 
+                {/* Tags */}
+                <div className="flex flex-wrap gap-2 mt-4">
+                    <Badge variant="secondary">Electronic</Badge>
+                    <Badge variant="secondary">House</Badge>
+                    <Badge variant="secondary">Techno</Badge>
+                    <Badge variant="secondary">Progressive</Badge>
+                    <Badge variant="secondary">Deep House</Badge>
+                </div>
             </div>
-            
-        
-  
         </div>
     )
 }

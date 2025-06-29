@@ -188,6 +188,18 @@ export async function createEvent(formData: FormData) {
             }
         }
 
+        // Parse age restriction from form data
+        let ageRestriction: number | null = null;
+        const ageRestrictionString = formData.get('age_restriction') as string;
+        if (ageRestrictionString && ageRestrictionString.trim()) {
+            const age = parseInt(ageRestrictionString);
+            if (!isNaN(age) && age >= 0 && age <= 99) {
+                ageRestriction = age;
+            } else {
+                return { success: false, error: 'Age restriction must be a valid number between 0 and 99' }
+            }
+        }
+
         // Combine date and time into timestampz format
         const startTimestamp = new Date(`${start_date}T${start_time}:00`).toISOString();
         const endTimestamp = new Date(`${end_date}T${end_time}:00`).toISOString();
@@ -213,7 +225,8 @@ export async function createEvent(formData: FormData) {
                 venue: venue || null, // The selected venue's user ID
                 description, // This is now plain text content
                 tags: tags.length > 0 ? tags : null, // Include tags if any are provided
-                location: locationData // Include location if provided
+                location: locationData, // Include location if provided
+                age: ageRestriction // Include age restriction if provided
             })
             .select('id')
             .single()

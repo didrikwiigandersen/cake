@@ -60,6 +60,9 @@ export default function CreateEventForm() {
     const [tags, setTags] = useState<string[]>([]);
     const [currentTag, setCurrentTag] = useState("");
 
+    // Age restriction state
+    const [ageRestriction, setAgeRestriction] = useState<number | undefined>();
+
     // Handle image selection (preview only, no upload)
     const handleImageSelect = (event: React.ChangeEvent<HTMLInputElement>) => {
         const file = event.target.files?.[0]
@@ -250,12 +253,13 @@ export default function CreateEventForm() {
         setIsUploading(true)
 
         try {
-            // Add selected file, description, tickets, tags, and location
+            // Add selected file, description, tickets, tags, location, and age restriction
             formData.set('image', selectedFile)
             formData.set('description', description)
             formData.set('tickets', JSON.stringify(tickets))
             formData.set('tags', JSON.stringify(tags))
             formData.set('location', JSON.stringify(selectedLocation))
+            formData.set('age_restriction', ageRestriction?.toString() || '')
 
             const result = await createEvent(formData)
             
@@ -447,6 +451,47 @@ export default function CreateEventForm() {
                             className="min-h-32 w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
                             rows={6}
                         />
+                    </div>
+
+                    {/* Restrictions */}
+                    <div className="flex flex-col gap-4">
+                        <div className="flex items-center gap-2">
+                            <Label className="text-md">Restrictions</Label>
+                            <Popover>
+                                <PopoverTrigger asChild>
+                                    <Info className="w-4 h-4 text-muted-foreground cursor-pointer" />
+                                </PopoverTrigger>
+                                <PopoverContent className="w-80 text-sm">
+                                    <p>
+                                        Set any restrictions for your event, such as age limits or other requirements for attendees.
+                                    </p>
+                                </PopoverContent>
+                            </Popover>
+                        </div>
+                        <div className="border-t border-gray-200 w-full"></div>
+                        
+                        {/* Age Restriction */}
+                        <div className="flex flex-col gap-2">
+                            <Label className="text-sm font-medium">Age Restriction</Label>
+                            <div className="flex items-center gap-2">
+                                <Input
+                                    type="number"
+                                    min="0"
+                                    max="99"
+                                    value={ageRestriction || ""}
+                                    onChange={(e) => {
+                                        const value = e.target.value;
+                                        setAgeRestriction(value ? parseInt(value) : undefined);
+                                    }}
+                                    placeholder="18"
+                                    className="w-20"
+                                />
+                                <span className="text-sm text-muted-foreground">years and older</span>
+                            </div>
+                            <p className="text-xs text-muted-foreground">
+                                Leave blank for no age restriction
+                            </p>
+                        </div>
                     </div>
 
                     {/* Ticketing */}

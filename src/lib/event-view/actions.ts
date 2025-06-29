@@ -11,6 +11,7 @@ export type EventViewData = {
     description: string
     image_url: string
     location: LocationData | null
+    age: number | null
     creator: {
         id: string
         name: string
@@ -34,7 +35,7 @@ export async function getEvent(eventId: string): Promise<{ data: EventViewData |
         // First, fetch the basic event data
         const { data: eventData, error: eventError } = await supabase
             .from('events')
-            .select('id, title, start, end, description, image_url, creator, venue, tags, location')
+            .select('id, title, start, end, description, image_url, creator, venue, tags, location, age')
             .eq('id', eventId)
             .single()
 
@@ -97,6 +98,7 @@ export async function getEvent(eventId: string): Promise<{ data: EventViewData |
             description: eventData.description,
             image_url: eventData.image_url,
             location: eventData.location || null,
+            age: eventData.age || null,
             creator: {
                 id: creatorData.id,
                 name: creatorData.name,

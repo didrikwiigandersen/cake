@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button'
 import VenueBox from './venue-box'
 import Ticket from './ticket'
 import { TicketForEventView } from '@/lib/types'
-import { Info, Heart, Share } from 'lucide-react'
+import { Info, Heart, Share, OctagonMinus } from 'lucide-react'
 import Profile from './profile'
 import { EventViewData } from '@/lib/event-view/actions'
 
@@ -156,6 +156,16 @@ export default function EventPage({ eventData }: EventPageProps) {
                     <p className="leading-7 text-muted-foreground">
                         {eventData.description}
                     </p>
+
+                    {/* Age Restriction */}
+                    {eventData.age && (
+                        <div className="flex items-center gap-2 mt-3">
+                            <OctagonMinus className="w-5 h-5 text-muted-foreground" />
+                            <span className="text-sm font-medium text-muted-foreground">
+                                {eventData.age}+ only
+                            </span>
+                        </div>
+                    )}
 
                     <Profile profileInfo={{
                         id: eventData.creator.id,

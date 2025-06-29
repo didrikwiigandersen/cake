@@ -3,10 +3,20 @@
 */
 'use client'
 
+import Link from 'next/link'
 import { Badge } from '@/components/ui/badge'
 import { MapPin } from 'lucide-react'
 
-export default function VenueBox() {
+type VenueBoxProps = {
+    venue: {
+        id: string
+        name: string
+        profile_img: string | null
+    }
+}
+
+export default function VenueBox({ venue }: VenueBoxProps) {
+    // TODO: Replace with actual address when venue location data is available
     const dummyAddress = "Karl Johans gate 1, 0154 Oslo, Norway";
     const googleMapsUrl = `https://maps.google.com/maps?q=${encodeURIComponent(dummyAddress)}`;
 
@@ -18,10 +28,12 @@ export default function VenueBox() {
                     Venue
                 </p>
 
-                {/* Venue name */}
-                <h4 className="scroll-m-20 text-xl font-semibold tracking-tight">
-                    The Warehouse
-                </h4>
+                {/* Venue name - clickable */}
+                <Link href={`/profile/${venue.id}`} className="hover:opacity-80 transition-opacity">
+                    <h4 className="scroll-m-20 text-xl font-semibold tracking-tight cursor-pointer">
+                        {venue.name}
+                    </h4>
+                </Link>
 
                 {/* Venue address badge */}
                 <div className="mt-3 flex gap-2">

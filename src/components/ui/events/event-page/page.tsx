@@ -5,13 +5,15 @@
 
 import Image from 'next/image'
 import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
 import VenueBox from './venue-box'
 import Ticket from './ticket'
 import { TicketForEventView } from '@/lib/types'
-import { Info } from 'lucide-react'
+import { Info, Heart, Share } from 'lucide-react'
 import Profile from './profile'
+import { EventViewData } from '@/lib/event-view/actions'
 
-// dummy data for ticket
+// dummy data for ticket - TODO: Replace with real ticket data
 const ticketInfo: TicketForEventView = {
     title: 'General Admission',
     description: 'Access to the main floor and bar areaAccess to the main floor and bar areaAccess to the main floor and bar area',
@@ -19,27 +21,64 @@ const ticketInfo: TicketForEventView = {
     currency: 'NOK'
 }
 
-const profileInfo = {
-    name: 'Ferreck Dawn',
-    profile_img: '/artist_placeholder.png',
-    type: 'Music Producer'
+type EventPageProps = {
+    eventData: EventViewData
 }
 
-export default function EventPage() {
+export default function EventPage({ eventData }: EventPageProps) {
+    // Format the date for display
+    const startDate = new Date(eventData.start)
+    const endDate = new Date(eventData.end)
+    
+    const formatDateAndTime = (date: Date) => {
+        const dateString = date.toLocaleDateString('en-US', {
+            weekday: 'long',
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric'
+        })
+        
+        const timeString = date.toLocaleTimeString('en-US', {
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+        })
+        
+        return `${dateString} at ${timeString}`
+    }
+
     return (
         <div className="container mx-auto px-4 mt-18 flex">
             {/* Left side */}
             <div className="w-1/3">
 
-                {/* Image */}
-                <div className="aspect-square w-full">
+                {/* Image with overlay buttons */}
+                <div className="aspect-square w-full relative">
                     <Image 
-                        src="/artist_placeholder.png" 
-                        alt="Event image" 
+                        src={eventData.image_url} 
+                        alt={`${eventData.title} event image`} 
                         width={400} 
                         height={400} 
                         className="w-full h-full object-cover rounded-lg" 
                     />
+                    
+                    {/* Share and Like buttons overlay */}
+                    <div className="absolute bottom-3 right-3 flex gap-2">
+                        <Button
+                            variant="secondary"
+                            size="sm"
+                            className="bg-white/90 backdrop-blur-sm hover:bg-white/100 transition-all duration-200 shadow-lg"
+                        >
+                            <Heart className="w-4 h-4" />
+                        </Button>
+                        <Button
+                            variant="secondary"
+                            size="sm"
+                            className="bg-white/90 backdrop-blur-sm hover:bg-white/100 transition-all duration-200 shadow-lg"
+                        >
+                            <Share className="w-4 h-4" />
+                        </Button>
+                    </div>
                 </div>
     
 
@@ -51,21 +90,21 @@ export default function EventPage() {
                 <div className="flex flex-col gap-2">
                     {/* Title */}
                     <h1 className="scroll-m-20 text-4xl font-extrabold tracking-tight text-balance break-words">
-                        Ferreck Dawn at the Warehouse
+                        {eventData.title}
                     </h1>
 
-                    {/* Date */}
+                    {/* Date and Time */}
                     <h4 className="scroll-m-20 text-xl tracking-tight">
-                        Saturday, 28th of June 2025
+                        {formatDateAndTime(startDate)}
                     </h4>
 
-                    {/* Location */}
+                    {/* Location - TODO: Add actual location when available */}
                     <p className="leading-7 text-muted-foreground">
                         Oslo, Norway
                     </p>
                 </div>
 
-                {/* Tags */}
+                {/* Tags - TODO: Add real tags when available */}
                 <div className="flex flex-wrap gap-2 mt-4">
                     <Badge variant="secondary">Electronic</Badge>
                     <Badge variant="secondary">House</Badge>
@@ -78,18 +117,24 @@ export default function EventPage() {
                     <Ticket ticketInfo={ticketInfo} />
                 </div>
 
+                {/* Divider */}
+                <div className="border-t border-gray-200 mt-6"></div>
+
                 
 
-                {/* Divider */}
-                <div className="border-t border-gray-200 mt-6"></div>
+                {/* Venue box - only show if venue exists */}
+                {eventData.venue && (
+                    <>
 
-                {/* Venue box */}
-                <div className="mt-6">
-                    <VenueBox />
-                </div>
+                        {/* Venue box */}
+                        <div className="mt-6">
+                            <VenueBox venue={eventData.venue} />
+                        </div>
 
-                {/* Divider */}
-                <div className="border-t border-gray-200 mt-6"></div>
+                        {/* Divider */}
+                        <div className="border-t border-gray-200 mt-6"></div>
+                    </>
+                )}
 
                 {/* Description */}
                 <div className="mt-6 flex flex-col gap-2">
@@ -98,13 +143,15 @@ export default function EventPage() {
                     </h4>
 
                     <p className="leading-7 text-muted-foreground">
-                        The king, seeing how much happier his subjects were, realized the error of
-                        his ways and repealed the joke tax.
+                        {eventData.description}
                     </p>
 
-                    <Profile profileInfo={profileInfo}/>
-                    <Profile profileInfo={profileInfo}/>
-                    <Profile profileInfo={profileInfo}/>
+                    <Profile profileInfo={{
+                        id: eventData.creator.id,
+                        name: eventData.creator.name,
+                        profile_img: eventData.creator.profile_img,
+                        type: eventData.creator.type
+                    }}/>
                 </div>
 
                 <div className="border-t border-gray-200 mt-6"></div>

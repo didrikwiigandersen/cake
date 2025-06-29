@@ -69,12 +69,11 @@ export async function createEvent(formData: FormData) {
             end_time: formData.get('end_time') || '23:00',
             venue: formData.get('venue') || '',
             location: formData.get('location') || 'Test Location',
-            description: formData.get('description') as string, // This will now be HTML from the rich text editor
+            description: formData.get('description') as string, // This is now plain text
         });
 
-        // Validate that the description isn't just empty HTML tags
-        const descriptionText = description.replace(/<[^>]*>/g, '').trim(); // Strip HTML tags for validation
-        if (!descriptionText) {
+        // Validate that the description is not empty
+        if (!description.trim()) {
             return { success: false, error: 'Event description is required. Please add a description.' }
         }
 
@@ -121,7 +120,7 @@ export async function createEvent(formData: FormData) {
                 start: startTimestamp,
                 end: endTimestamp,
                 venue: venue || null, // The selected venue's user ID
-                description // This is now HTML content from the rich text editor
+                description // This is now plain text content
             })
             .select('id')
             .single()

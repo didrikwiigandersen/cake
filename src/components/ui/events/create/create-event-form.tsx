@@ -354,12 +354,20 @@ export default function CreateEventForm() {
                         {tags.length > 0 && (
                             <div className="flex flex-wrap gap-2">
                                 {tags.map((tag, index) => (
-                                    <Badge key={index} variant="secondary" className="flex items-center gap-1">
-                                        {tag}
-                                        <X 
-                                            className="w-3 h-3 cursor-pointer hover:text-red-500" 
-                                            onClick={() => handleRemoveTag(tag)}
-                                        />
+                                    <Badge key={index} variant="secondary" className="flex items-center gap-1 pr-1">
+                                        <span>{tag}</span>
+                                        <button
+                                            type="button"
+                                            onClick={(e) => {
+                                                e.preventDefault();
+                                                e.stopPropagation();
+                                                handleRemoveTag(tag);
+                                            }}
+                                            className="ml-1 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-sm p-0.5 transition-colors cursor-pointer"
+                                            title="Remove tag"
+                                        >
+                                            <X className="w-3 h-3" />
+                                        </button>
                                     </Badge>
                                 ))}
                             </div>

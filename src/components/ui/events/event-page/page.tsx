@@ -55,6 +55,7 @@ export default function EventPage({ eventData }: EventPageProps) {
     const displayTickets = convertTicketsForDisplay(eventData.tickets)
 
     return (
+        <>
         <div className="container mx-auto px-4 mt-18 flex">
             {/* Left side */}
             <div className="w-1/3">
@@ -204,5 +205,26 @@ export default function EventPage({ eventData }: EventPageProps) {
                 )}
             </div>
         </div>
+
+        {/* Related Events Section */}
+        <div className="container mx-auto px-4 mt-16 mb-8">
+            <div className="flex flex-col gap-6">
+                {/* Section Header */}
+                <h3 className="text-2xl font-semibold tracking-tight">
+                    Related Events
+                </h3>
+
+                {/* Placeholder boxes */}
+                <div className="flex gap-4 overflow-x-auto">
+                    {Array.from({ length: 5 }).map((_, index) => (
+                        <div
+                            key={index}
+                            className="flex-shrink-0 w-48 h-48 bg-gray-200 rounded-lg border border-gray-300"
+                        />
+                    ))}
+                </div>
+            </div>
+        </div>
+        </>
     )
 }

@@ -46,6 +46,7 @@ const eventSchema = z.object({ // ADD MORE FIELDS HERE
     location: z.string(),
     description: z.string().min(1, "Event description is required"),
     image_url: z.string().optional(),
+    tags: z.array(z.string()).optional(),
 })
 
 //const CreateEvent = eventSchema.omit({ id: true })
@@ -132,6 +133,36 @@ export async function createEvent(formData: FormData) {
             }
         }
 
+        // Parse tags from form data
+        let tags: string[] = [];
+        const tagsData = formData.get('tags') as string;
+        if (tagsData) {
+            try {
+                tags = JSON.parse(tagsData);
+                
+                // Validate tags
+                if (tags.length > 5) {
+                    return { success: false, error: 'Maximum 5 tags allowed' }
+                }
+                
+                // Validate each tag
+                for (const tag of tags) {
+                    if (!tag.trim()) {
+                        return { success: false, error: 'All tags must be non-empty' }
+                    }
+                    if (tag.length > 20) {
+                        return { success: false, error: 'Tags must be 20 characters or less' }
+                    }
+                }
+                
+                // Remove duplicates and ensure lowercase
+                tags = [...new Set(tags.map(tag => tag.trim().toLowerCase()))]
+            } catch (error) {
+                console.error('Error parsing tags:', error);
+                return { success: false, error: 'Invalid tag data' }
+            }
+        }
+
         // Combine date and time into timestampz format
         const startTimestamp = new Date(`${start_date}T${start_time}:00`).toISOString();
         const endTimestamp = new Date(`${end_date}T${end_time}:00`).toISOString();
@@ -155,7 +186,8 @@ export async function createEvent(formData: FormData) {
                 start: startTimestamp,
                 end: endTimestamp,
                 venue: venue || null, // The selected venue's user ID
-                description // This is now plain text content
+                description, // This is now plain text content
+                tags: tags.length > 0 ? tags : null // Include tags if any are provided
             })
             .select('id')
             .single()

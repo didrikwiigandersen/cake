@@ -76,6 +76,7 @@ export type EventData = {
   location: String
   venue: String,
   description: String, // HTML content from rich text editor
+  tags?: string[] // Array of tags
 }
 
 /**

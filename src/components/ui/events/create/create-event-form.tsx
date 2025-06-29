@@ -16,6 +16,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { toast } from "sonner";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
+import { Badge } from "@/components/ui/badge";
 
 import { createEvent } from "@/lib/event/actions";
 
@@ -50,6 +51,10 @@ export default function CreateEventForm() {
     const [ticketQuantity, setTicketQuantity] = useState("");
     const [ticketEndDate, setTicketEndDate] = useState<Date | undefined>();
     const [ticketEndTime, setTicketEndTime] = useState("23:59");
+
+    // Tag states
+    const [tags, setTags] = useState<string[]>([]);
+    const [currentTag, setCurrentTag] = useState("");
 
     // Handle image selection (preview only, no upload)
     const handleImageSelect = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -90,6 +95,42 @@ export default function CreateEventForm() {
         setSelectedFile(null)
         if (fileInputRef.current) {
             fileInputRef.current.value = ''
+        }
+    }
+
+    // Handle adding a tag
+    const handleAddTag = () => {
+        const trimmedTag = currentTag.trim().toLowerCase()
+        
+        if (!trimmedTag) {
+            toast.error('Please enter a tag')
+            return
+        }
+        
+        if (tags.length >= 5) {
+            toast.error('Maximum 5 tags allowed')
+            return
+        }
+        
+        if (tags.includes(trimmedTag)) {
+            toast.error('Tag already exists')
+            return
+        }
+        
+        setTags(prev => [...prev, trimmedTag])
+        setCurrentTag('')
+    }
+
+    // Handle removing a tag
+    const handleRemoveTag = (tagToRemove: string) => {
+        setTags(prev => prev.filter(tag => tag !== tagToRemove))
+    }
+
+    // Handle Enter key press in tag input
+    const handleTagKeyPress = (e: React.KeyboardEvent<HTMLInputElement>) => {
+        if (e.key === 'Enter') {
+            e.preventDefault()
+            handleAddTag()
         }
     }
 
@@ -205,10 +246,11 @@ export default function CreateEventForm() {
         setIsUploading(true)
 
         try {
-            // Add selected file, description, and tickets
+            // Add selected file, description, tickets, and tags
             formData.set('image', selectedFile)
             formData.set('description', description)
             formData.set('tickets', JSON.stringify(tickets))
+            formData.set('tags', JSON.stringify(tags))
 
             const result = await createEvent(formData)
             
@@ -264,6 +306,63 @@ export default function CreateEventForm() {
                             onStartTimeChange={setStartTime}
                             onEndTimeChange={setEndTime}
                         />
+                    </div>
+
+                    {/* Tags */}
+                    <div className="flex flex-col gap-4">
+                        <div className="flex items-center gap-2">
+                            <Label className="text-md">Tags</Label>
+                            <Popover>
+                                <PopoverTrigger asChild>
+                                    <Info className="w-4 h-4 text-muted-foreground cursor-pointer" />
+                                </PopoverTrigger>
+                                <PopoverContent className="w-80 text-sm">
+                                    <p>
+                                        Add up to 5 tags to help people discover your event. Tags should describe the music genre, event type, or atmosphere.
+                                    </p>
+                                </PopoverContent>
+                            </Popover>
+                        </div>
+                        <div className="border-t border-gray-200 w-full"></div>
+                        
+                        {/* Tag Input */}
+                        <div className="flex gap-2">
+                            <Input
+                                value={currentTag}
+                                onChange={(e) => setCurrentTag(e.target.value)}
+                                onKeyPress={handleTagKeyPress}
+                                placeholder="Add a tag (e.g., electronic, house, techno)"
+                                className="flex-1"
+                                maxLength={20}
+                            />
+                            <Button
+                                type="button"
+                                onClick={handleAddTag}
+                                disabled={tags.length >= 5 || !currentTag.trim()}
+                                variant="outline"
+                            >
+                                Add
+                            </Button>
+                        </div>
+
+                        {/* Display Tags */}
+                        {tags.length > 0 && (
+                            <div className="flex flex-wrap gap-2">
+                                {tags.map((tag, index) => (
+                                    <Badge key={index} variant="secondary" className="flex items-center gap-1">
+                                        {tag}
+                                        <X 
+                                            className="w-3 h-3 cursor-pointer hover:text-red-500" 
+                                            onClick={() => handleRemoveTag(tag)}
+                                        />
+                                    </Badge>
+                                ))}
+                            </div>
+                        )}
+                        
+                        <p className="text-sm text-muted-foreground">
+                            {tags.length}/5 tags added
+                        </p>
                     </div>
 
                     {/* Repeats */}

@@ -108,14 +108,16 @@ export default function EventPage({ eventData }: EventPageProps) {
                     </p>
                 </div>
 
-                {/* Tags - TODO: Add real tags when available */}
-                <div className="flex flex-wrap gap-2 mt-4">
-                    <Badge variant="secondary">Electronic</Badge>
-                    <Badge variant="secondary">House</Badge>
-                    <Badge variant="secondary">Techno</Badge>
-                    <Badge variant="secondary">Progressive</Badge>
-                    <Badge variant="secondary">Deep House</Badge>
-                </div>
+                {/* Tags - Show real tags from database */}
+                {eventData.tags && eventData.tags.length > 0 && (
+                    <div className="flex flex-wrap gap-2 mt-4">
+                        {eventData.tags.map((tag, index) => (
+                            <Badge key={index} variant="secondary">
+                                {tag}
+                            </Badge>
+                        ))}
+                    </div>
+                )}
 
                 {/* Divider */}
                 <div className="border-t border-gray-200 mt-6"></div>

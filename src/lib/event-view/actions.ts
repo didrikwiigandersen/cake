@@ -22,6 +22,7 @@ export type EventViewData = {
         profile_img: string | null
     } | null
     tickets: TicketFromDatabase[]
+    tags: string[]
 }
 
 export async function getEvent(eventId: string): Promise<{ data: EventViewData | null, error: string | null }> {
@@ -31,7 +32,7 @@ export async function getEvent(eventId: string): Promise<{ data: EventViewData |
         // First, fetch the basic event data
         const { data: eventData, error: eventError } = await supabase
             .from('events')
-            .select('id, title, start, end, description, image_url, creator, venue')
+            .select('id, title, start, end, description, image_url, creator, venue, tags')
             .eq('id', eventId)
             .single()
 
@@ -104,7 +105,8 @@ export async function getEvent(eventId: string): Promise<{ data: EventViewData |
                 name: venueData.name,
                 profile_img: venueData.profile_img
             } : null,
-            tickets: ticketsData || []
+            tickets: ticketsData || [],
+            tags: eventData.tags || []
         }
 
         return { data: transformedData, error: null }

@@ -35,8 +35,8 @@ export default function Loading() {
 
                 {/* Tags skeleton */}
                 <div className="flex flex-wrap gap-2 mt-4">
-                    {[...Array(5)].map((_, i) => (
-                        <div key={i} className="h-6 w-20 bg-gray-200 animate-pulse rounded-full"></div>
+                    {[...Array(4)].map((_, i) => (
+                        <div key={i} className="h-6 w-16 bg-gray-200 animate-pulse rounded-full"></div>
                     ))}
                 </div>
 

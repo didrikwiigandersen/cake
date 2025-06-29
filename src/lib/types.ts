@@ -106,7 +106,15 @@ export type ProfileEventData = {
     venue?: string // venue name if available
 }
 
-
+/**
+ * Type for holding ticket data to display on the event view
+ */
+export type TicketForEventView = {
+  title: string,
+  description: string,
+  price: number,
+  currency: string
+}
 
 
 

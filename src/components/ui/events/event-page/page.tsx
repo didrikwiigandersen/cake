@@ -6,6 +6,17 @@
 import Image from 'next/image'
 import { Badge } from '@/components/ui/badge'
 import VenueBox from './venue-box'
+import Ticket from './ticket'
+import { TicketForEventView } from '@/lib/types'
+
+// dummy data for ticket
+const ticketInfo: TicketForEventView = {
+    title: 'General Admission',
+    description: 'Access to the main floor and bar areaAccess to the main floor and bar areaAccess to the main floor and bar area',
+    price: 299,
+    currency: 'NOK'
+}
+
 
 export default function EventPage() {
     return (
@@ -77,6 +88,12 @@ export default function EventPage() {
                         The king, seeing how much happier his subjects were, realized the error of
                         his ways and repealed the joke tax.
                     </p>
+                </div>
+
+                {/* Tickets */}
+                <div className = "flex flex-col gap-6 mt-6">
+                    <Ticket ticketInfo={ticketInfo} />
+                    <Ticket ticketInfo={ticketInfo} />
                 </div>
             </div>
         </div>

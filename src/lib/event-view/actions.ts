@@ -1,7 +1,7 @@
 'use server'
 
 import { createClient } from "@/utils/supabase/server"
-import { TicketFromDatabase } from "@/lib/types"
+import { TicketFromDatabase, LocationData } from "@/lib/types"
 
 export type EventViewData = {
     id: string
@@ -10,6 +10,7 @@ export type EventViewData = {
     end: string
     description: string
     image_url: string
+    location: LocationData | null
     creator: {
         id: string
         name: string
@@ -20,6 +21,7 @@ export type EventViewData = {
         id: string
         name: string
         profile_img: string | null
+        location: LocationData | null
     } | null
     tickets: TicketFromDatabase[]
     tags: string[]
@@ -32,7 +34,7 @@ export async function getEvent(eventId: string): Promise<{ data: EventViewData |
         // First, fetch the basic event data
         const { data: eventData, error: eventError } = await supabase
             .from('events')
-            .select('id, title, start, end, description, image_url, creator, venue, tags')
+            .select('id, title, start, end, description, image_url, creator, venue, tags, location')
             .eq('id', eventId)
             .single()
 
@@ -62,7 +64,7 @@ export async function getEvent(eventId: string): Promise<{ data: EventViewData |
         if (eventData.venue) {
             const { data: venue, error: venueError } = await supabase
                 .from('profiles')
-                .select('id, name, profile_img')
+                .select('id, name, profile_img, location')
                 .eq('id', eventData.venue)
                 .single()
 
@@ -94,6 +96,7 @@ export async function getEvent(eventId: string): Promise<{ data: EventViewData |
             end: eventData.end,
             description: eventData.description,
             image_url: eventData.image_url,
+            location: eventData.location || null,
             creator: {
                 id: creatorData.id,
                 name: creatorData.name,
@@ -103,7 +106,8 @@ export async function getEvent(eventId: string): Promise<{ data: EventViewData |
             venue: venueData ? {
                 id: venueData.id,
                 name: venueData.name,
-                profile_img: venueData.profile_img
+                profile_img: venueData.profile_img,
+                location: venueData.location || null
             } : null,
             tickets: ticketsData || [],
             tags: eventData.tags || []

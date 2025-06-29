@@ -43,7 +43,6 @@ const eventSchema = z.object({ // ADD MORE FIELDS HERE
     start_time: z.string(),
     end_time: z.string(),
     venue: z.string(),
-    location: z.string(),
     description: z.string().min(1, "Event description is required"),
     image_url: z.string().optional(),
     tags: z.array(z.string()).optional(),
@@ -62,14 +61,13 @@ export async function createEvent(formData: FormData) {
         const defaultEndDate = tomorrow.toISOString().split('T')[0];
 
         // Parse and validate form data
-        const { title, start_date, end_date, start_time, end_time, venue, location, description } = eventSchema.parse({
+        const { title, start_date, end_date, start_time, end_time, venue, description } = eventSchema.parse({
             title: formData.get('title') || 'Test Event',
             start_date: formData.get('start_date') || defaultStartDate,
             end_date: formData.get('end_date') || defaultEndDate,
             start_time: formData.get('start_time') || '19:00',
             end_time: formData.get('end_time') || '23:00',
             venue: formData.get('venue') || '',
-            location: formData.get('location') || 'Test Location',
             description: formData.get('description') as string, // This is now plain text
         });
 
@@ -163,6 +161,33 @@ export async function createEvent(formData: FormData) {
             }
         }
 
+        // Parse location from form data
+        let locationData = null;
+        const locationString = formData.get('location') as string;
+        if (locationString && locationString !== 'null') {
+            try {
+                const parsedLocation = JSON.parse(locationString);
+                
+                // Validate location data
+                if (parsedLocation && typeof parsedLocation === 'object') {
+                    if (!parsedLocation.address || typeof parsedLocation.address !== 'string') {
+                        return { success: false, error: 'Location must have a valid address' }
+                    }
+                    
+                    if (!parsedLocation.coordinates || 
+                        typeof parsedLocation.coordinates.lat !== 'number' || 
+                        typeof parsedLocation.coordinates.lng !== 'number') {
+                        return { success: false, error: 'Location must have valid coordinates' }
+                    }
+                    
+                    locationData = parsedLocation;
+                }
+            } catch (error) {
+                console.error('Error parsing location:', error);
+                return { success: false, error: 'Invalid location data' }
+            }
+        }
+
         // Combine date and time into timestampz format
         const startTimestamp = new Date(`${start_date}T${start_time}:00`).toISOString();
         const endTimestamp = new Date(`${end_date}T${end_time}:00`).toISOString();
@@ -187,7 +212,8 @@ export async function createEvent(formData: FormData) {
                 end: endTimestamp,
                 venue: venue || null, // The selected venue's user ID
                 description, // This is now plain text content
-                tags: tags.length > 0 ? tags : null // Include tags if any are provided
+                tags: tags.length > 0 ? tags : null, // Include tags if any are provided
+                location: locationData // Include location if provided
             })
             .select('id')
             .single()

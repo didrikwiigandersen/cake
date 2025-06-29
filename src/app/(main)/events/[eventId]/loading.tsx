@@ -26,11 +26,11 @@ export default function Loading() {
                     {/* Date skeleton */}
                     <div className="h-7 bg-gray-200 animate-pulse rounded w-1/2"></div>
 
+                    {/* Location skeleton */}
+                    <div className="h-6 bg-gray-200 animate-pulse rounded w-2/3"></div>
+
                     {/* Time skeleton */}
                     <div className="h-6 bg-gray-200 animate-pulse rounded w-1/3"></div>
-
-                    {/* Location skeleton */}
-                    <div className="h-6 bg-gray-200 animate-pulse rounded w-1/4"></div>
                 </div>
 
                 {/* Tags skeleton */}

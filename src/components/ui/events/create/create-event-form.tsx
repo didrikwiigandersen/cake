@@ -7,7 +7,8 @@ import { DateAndTimePicker } from "./date-and-time-picker";
 import AddressFinder from "./find-address";
 import { Label } from "@radix-ui/react-label";
 import FindVenue from "./find-venue";
-import { Venue, TicketType } from "@/lib/types";
+import MapboxLocationPicker from "./mapbox-location-picker";
+import { Venue, TicketType, LocationData } from "@/lib/types";
 import { Info, Upload, X, Loader2, Plus, Trash2, Edit } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Button } from "@/components/ui/button";
@@ -31,6 +32,9 @@ export default function CreateEventForm() {
     
     // Description state for plain text
     const [description, setDescription] = useState("");
+    
+    // Location state
+    const [selectedLocation, setSelectedLocation] = useState<LocationData | null>(null);
     
     // Image upload states
     const [selectedImage, setSelectedImage] = useState<string | null>(null);
@@ -246,11 +250,12 @@ export default function CreateEventForm() {
         setIsUploading(true)
 
         try {
-            // Add selected file, description, tickets, and tags
+            // Add selected file, description, tickets, tags, and location
             formData.set('image', selectedFile)
             formData.set('description', description)
             formData.set('tickets', JSON.stringify(tickets))
             formData.set('tags', JSON.stringify(tags))
+            formData.set('location', JSON.stringify(selectedLocation))
 
             const result = await createEvent(formData)
             
@@ -365,17 +370,29 @@ export default function CreateEventForm() {
                         </p>
                     </div>
 
-                    {/* Repeats */}
-
-                    {/* Place */}
+                    {/* Location */}
                     <div className="flex flex-col gap-4">
-                        <Label className="text-md">Location</Label>
+                        <div className="flex items-center gap-2">
+                            <Label className="text-md">Location</Label>
+                            <Popover>
+                                <PopoverTrigger asChild>
+                                    <Info className="w-4 h-4 text-muted-foreground cursor-pointer" />
+                                </PopoverTrigger>
+                                <PopoverContent className="w-80 text-sm">
+                                    <p>
+                                        Search for and select the location where your event will take place. This helps attendees find your event and provides accurate location information.
+                                    </p>
+                                </PopoverContent>
+                            </Popover>
+                        </div>
                         <div className="border-t border-gray-200 w-full"></div>
                         
-                        {/* Address */}
-                        {/* <AddressFinder /> */}
+                        <MapboxLocationPicker
+                            selectedLocation={selectedLocation}
+                            onLocationSelect={setSelectedLocation}
+                            placeholder="Search for event location..."
+                        />
                     </div>
-                    
                     
                     {/* Venue */}
                     <div className="flex flex-col gap-4">

@@ -17,7 +17,7 @@ export async function getUserSettingsProfile(userId: string): Promise<UserSettin
         
         const { data: user, error } = await supabase
             .from('profiles')
-            .select('id, name, profile_img, type, urls, date_of_birth')
+            .select('id, name, profile_img, type, urls, date_of_birth, location')
             .eq('id', userId)
             .single()
 

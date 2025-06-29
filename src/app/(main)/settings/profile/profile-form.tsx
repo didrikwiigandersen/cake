@@ -29,7 +29,8 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip"
 import Image from "next/image"
-import { UserSettingsProfile, userTypes } from "@/lib/types"
+import { UserSettingsProfile, userTypes, LocationData } from "@/lib/types"
+import MapboxLocationPicker from "@/components/ui/events/create/mapbox-location-picker"
 
 
 export default function ProfileForm({ user }: { user: UserSettingsProfile }) {
@@ -49,6 +50,11 @@ export default function ProfileForm({ user }: { user: UserSettingsProfile }) {
         user.urls?.map(url => ({ domain: parseDomainFromUrl(url), url })) || []
     )
     const [name, setName] = React.useState("") // the name of the user
+
+    // State for managing location (for venue users)
+    const [selectedLocation, setSelectedLocation] = React.useState<LocationData | null>(
+        user.location || null
+    )
 
     // Function to add URL
     const handleAddUrl = () => {
@@ -208,6 +214,19 @@ export default function ProfileForm({ user }: { user: UserSettingsProfile }) {
                 }
             }
 
+            // Handle location data based on user type
+            if (value === 'venue') {
+                // Venue user - send location data or null
+                if (selectedLocation) {
+                    formData.set('location', JSON.stringify(selectedLocation))
+                } else {
+                    formData.set('location', 'null') // Send null to clear location
+                }
+            } else if (user.type === 'venue' && value !== 'venue') {
+                // User was venue but changed to different type - clear location
+                formData.set('location', 'null')
+            }
+
             const result = await updateProfile(formData)
 
             if (result.success) {
@@ -341,6 +360,31 @@ export default function ProfileForm({ user }: { user: UserSettingsProfile }) {
                             </PopoverContent>
                         </Popover>
                     </div>
+
+                    {/* Location - only show for venue users */}
+                    {value === 'venue' && (
+                        <div className="flex flex-col gap-4">
+                            <div className="flex items-center gap-2">
+                                <Label>Venue Location</Label>
+                                <TooltipProvider>
+                                    <Tooltip>
+                                        <TooltipTrigger asChild>
+                                            <Info className="w-4 h-4 text-muted-foreground cursor-pointer" />
+                                        </TooltipTrigger>
+                                        <TooltipContent>
+                                            <p>Add your venue's address so event attendees can find you easily.</p>
+                                        </TooltipContent>
+                                    </Tooltip>
+                                </TooltipProvider>
+                            </div>
+                            <div className="max-w-md">
+                                <MapboxLocationPicker
+                                    onLocationSelect={setSelectedLocation}
+                                    selectedLocation={selectedLocation}
+                                />
+                            </div>
+                        </div>
+                    )}
                 </div>
             </div>
 

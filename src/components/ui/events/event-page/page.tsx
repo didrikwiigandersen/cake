@@ -102,10 +102,12 @@ export default function EventPage({ eventData }: EventPageProps) {
                         {formatDateAndTime(startDate)}
                     </h4>
 
-                    {/* Location - TODO: Add actual location when available */}
-                    <p className="leading-7 text-muted-foreground">
-                        Oslo, Norway
-                    </p>
+                    {/* Location - Show real location data */}
+                    {eventData.location && (
+                        <p className="leading-7 text-muted-foreground">
+                            {eventData.location.address}
+                        </p>
+                    )}
                 </div>
 
                 {/* Tags - Show real tags from database */}

@@ -22,11 +22,13 @@ export type User = {
  * - email: string
  * - date_of_birth: string
  * - profile_img: string | null
+ * - location: LocationData | null (for venue users)
  * 
  * Used in settings/profile page.
  */
 export type UserSettingsProfile = User & {
     date_of_birth: string
+    location?: LocationData | null
 }
 
 /**
@@ -62,7 +64,20 @@ export type Venue = {
     profile_img: string | null
 }
 
-
+/**
+ * Location data type for events - works with Mapbox geocoding
+ */
+export type LocationData = {
+  address: string // Full human-readable address
+  coordinates: {
+    lat: number
+    lng: number
+  }
+  place_name?: string // Mapbox place name
+  city?: string
+  country?: string
+  postcode?: string
+}
 
 /**
  * Event type for holding event data
@@ -73,7 +88,7 @@ export type EventData = {
   end_date: Date,
   start_time: String,
   end_time: String,
-  location: String
+  location: LocationData | null
   venue: String,
   description: String, // HTML content from rich text editor
   tags?: string[] // Array of tags

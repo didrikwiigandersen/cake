@@ -114,6 +114,7 @@ interface ProfileUpdateData {
   type?: string
   urls?: string[]
   profile_img?: string
+  location?: object | null
 }
 
 interface UpdateProfileResult {

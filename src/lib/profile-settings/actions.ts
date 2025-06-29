@@ -11,6 +11,7 @@ export async function updateProfile(formData: FormData) {
     const urls = formData.getAll('urls') as string[]
     const image = formData.get('image') as File | null
     const currentImageUrl = formData.get('currentImageUrl') as string | null
+    const locationData = formData.get('location') as string | null
 
     let imageUrl: string | undefined
 
@@ -39,6 +40,20 @@ export async function updateProfile(formData: FormData) {
       }
     }
     if (imageUrl) updates.profile_img = imageUrl
+    
+    // Handle location data for venue users
+    if (locationData !== undefined && locationData !== null) {
+      if (locationData === 'null') {
+        updates.location = null // Clear location by setting to null
+      } else {
+        try {
+          updates.location = JSON.parse(locationData)
+        } catch (error) {
+          console.error('Error parsing location data:', error)
+          return { success: false, error: 'Invalid location data' }
+        }
+      }
+    }
 
     // Update profile data
     const updateResult = await updateProfileData(updates)

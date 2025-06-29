@@ -5,8 +5,9 @@ import { Search, Loader2 } from 'lucide-react'
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
-import { searchUsers, SearchUsersResult } from '@/lib/search/actions'
+import { searchAll, SearchResult } from '@/lib/search/actions'
 import { UserSearchResult } from './user-search-result'
+import { EventSearchResultComponent } from './event-search-result'
 import { useDebounce } from '@/hooks/use-debounce'
 
 interface SearchPopupProps {
@@ -16,14 +17,23 @@ interface SearchPopupProps {
 
 export function SearchPopup({ open, onOpenChange }: SearchPopupProps) {
   const [query, setQuery] = useState('')
-  const [results, setResults] = useState<SearchUsersResult>({
+  const [results, setResults] = useState<SearchResult>({
     users: [],
-    totalCount: 0,
-    hasMore: false,
-    page: 1
+    events: [],
+    usersPagination: {
+      totalCount: 0,
+      hasMore: false,
+      page: 1
+    },
+    eventsPagination: {
+      totalCount: 0,
+      hasMore: false,
+      page: 1
+    }
   })
   const [isLoading, setIsLoading] = useState(false)
-  const [currentPage, setCurrentPage] = useState(1)
+  const [currentUserPage, setCurrentUserPage] = useState(1)
+  const [currentEventPage, setCurrentEventPage] = useState(1)
   
   // Debounce search query to avoid too many API calls
   const debouncedQuery = useDebounce(query, 300)
@@ -34,41 +44,74 @@ export function SearchPopup({ open, onOpenChange }: SearchPopupProps) {
       setQuery('')
       setResults({
         users: [],
-        totalCount: 0,
-        hasMore: false,
-        page: 1
+        events: [],
+        usersPagination: {
+          totalCount: 0,
+          hasMore: false,
+          page: 1
+        },
+        eventsPagination: {
+          totalCount: 0,
+          hasMore: false,
+          page: 1
+        }
       })
-      setCurrentPage(1)
+      setCurrentUserPage(1)
+      setCurrentEventPage(1)
     }
   }, [open])
   
   // Search function
-  const performSearch = useCallback(async (searchQuery: string, page: number = 1) => {
+  const performSearch = useCallback(async (searchQuery: string, userPage: number = 1, eventPage: number = 1) => {
     if (!searchQuery.trim()) {
       setResults({
         users: [],
-        totalCount: 0,
-        hasMore: false,
-        page: 1
+        events: [],
+        usersPagination: {
+          totalCount: 0,
+          hasMore: false,
+          page: 1
+        },
+        eventsPagination: {
+          totalCount: 0,
+          hasMore: false,
+          page: 1
+        }
       })
       return
     }
     
     setIsLoading(true)
     try {
-      const searchResults = await searchUsers(searchQuery, page, 10)
+      const searchResults = await searchAll(searchQuery, userPage, eventPage, 5)
       
-      if (page === 1) {
+      if (userPage === 1 && eventPage === 1) {
         // New search - replace results
         setResults(searchResults)
       } else {
-        // Load more - append results
-        setResults(prev => ({
-          ...searchResults,
-          users: [...prev.users, ...searchResults.users]
-        }))
+        // Load more - append results, filtering out duplicates
+        setResults(prev => {
+          const existingUserIds = new Set(prev.users.map(u => u.id))
+          const existingEventIds = new Set(prev.events.map(e => e.id))
+          
+          const newUsers = userPage === 1 
+            ? searchResults.users 
+            : [...prev.users, ...searchResults.users.filter(u => !existingUserIds.has(u.id))]
+            
+          const newEvents = eventPage === 1 
+            ? searchResults.events 
+            : [...prev.events, ...searchResults.events.filter(e => !existingEventIds.has(e.id))]
+          
+          return {
+            users: newUsers,
+            events: newEvents,
+            usersPagination: searchResults.usersPagination,
+            eventsPagination: searchResults.eventsPagination
+          }
+        })
       }
-      setCurrentPage(page)
+      setCurrentUserPage(userPage)
+      setCurrentEventPage(eventPage)
     } catch (error) {
       console.error('Search error:', error)
     } finally {
@@ -78,13 +121,21 @@ export function SearchPopup({ open, onOpenChange }: SearchPopupProps) {
   
   // Trigger search when debounced query changes
   useEffect(() => {
-    performSearch(debouncedQuery, 1)
-  }, [debouncedQuery, performSearch])
+    if (open) {
+      performSearch(debouncedQuery, 1, 1)
+    }
+  }, [debouncedQuery, open, performSearch])
   
   // Load more results
-  const loadMore = () => {
-    if (!isLoading && results.hasMore) {
-      performSearch(debouncedQuery, currentPage + 1)
+  const loadMoreUsers = () => {
+    if (!isLoading && results.usersPagination.hasMore) {
+      performSearch(debouncedQuery, currentUserPage + 1, currentEventPage)
+    }
+  }
+  
+  const loadMoreEvents = () => {
+    if (!isLoading && results.eventsPagination.hasMore) {
+      performSearch(debouncedQuery, currentUserPage, currentEventPage + 1)
     }
   }
   
@@ -109,44 +160,80 @@ export function SearchPopup({ open, onOpenChange }: SearchPopupProps) {
         
         {/* Results */}
         <div className="flex-1 overflow-y-auto">
-          {isLoading && results.users.length === 0 ? (
+          {isLoading && results.users.length === 0 && results.events.length === 0 ? (
             <div className="flex items-center justify-center py-8">
               <Loader2 className="w-6 h-6 animate-spin" />
               <span className="ml-2 text-muted-foreground">Searching...</span>
             </div>
-          ) : results.users.length > 0 ? (
-            <div className="space-y-3">
-              {results.users.map((user) => (
-                <UserSearchResult 
-                  key={user.id} 
-                  user={user} 
-                  onClose={() => onOpenChange(false)}
-                />
-              ))}
+          ) : results.users.length > 0 || results.events.length > 0 ? (
+            <div className="space-y-2">
+              {/* Users Section */}
+              {results.users.length > 0 && (
+                <div className="space-y-2">
+                  {results.users.map((user) => (
+                    <UserSearchResult 
+                      key={user.id} 
+                      user={user} 
+                      onClose={() => onOpenChange(false)}
+                    />
+                  ))}
+                  {results.usersPagination.hasMore && (
+                    <div className="flex justify-center pt-2">
+                      <Button 
+                        variant="outline" 
+                        size="sm"
+                        onClick={loadMoreUsers}
+                        disabled={isLoading}
+                      >
+                        {isLoading ? (
+                          <>
+                            <Loader2 className="w-4 h-4 animate-spin mr-2" />
+                            Loading...
+                          </>
+                        ) : (
+                          'Load More Users'
+                        )}
+                      </Button>
+                    </div>
+                  )}
+                </div>
+              )}
               
-              {/* Load More Button */}
-              {results.hasMore && (
-                <div className="flex justify-center pt-4">
-                  <Button 
-                    variant="outline" 
-                    onClick={loadMore}
-                    disabled={isLoading}
-                  >
-                    {isLoading ? (
-                      <>
-                        <Loader2 className="w-4 h-4 animate-spin mr-2" />
-                        Loading...
-                      </>
-                    ) : (
-                      'Load More'
-                    )}
-                  </Button>
+              {/* Events Section */}
+              {results.events.length > 0 && (
+                <div className="space-y-2">
+                  {results.events.map((event) => (
+                    <EventSearchResultComponent 
+                      key={event.id} 
+                      event={event} 
+                      onClose={() => onOpenChange(false)}
+                    />
+                  ))}
+                  {results.eventsPagination.hasMore && (
+                    <div className="flex justify-center pt-2">
+                      <Button 
+                        variant="outline" 
+                        size="sm"
+                        onClick={loadMoreEvents}
+                        disabled={isLoading}
+                      >
+                        {isLoading ? (
+                          <>
+                            <Loader2 className="w-4 h-4 animate-spin mr-2" />
+                            Loading...
+                          </>
+                        ) : (
+                          'Load More Events'
+                        )}
+                      </Button>
+                    </div>
+                  )}
                 </div>
               )}
             </div>
           ) : query.trim() && !isLoading ? (
             <div className="flex items-center justify-center py-8 text-muted-foreground">
-              No users found for "{query}"
+              No results found for &quot;{query}&quot;
             </div>
           ) : !query.trim() ? (
             <div className="flex items-center justify-center py-8 text-muted-foreground">

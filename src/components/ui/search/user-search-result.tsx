@@ -32,18 +32,18 @@ export function UserSearchResult({ user, onClose }: UserSearchResultProps) {
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           {/* Round Profile Image */}
-          <div className="w-12 h-12 rounded-full overflow-hidden flex-shrink-0 bg-muted">
+          <div className="w-14 h-14 rounded-full overflow-hidden flex-shrink-0 bg-muted">
             {user.profile_img ? (
               <Image
                 src={user.profile_img}
                 alt={`${user.name}'s profile`}
-                width={48}
-                height={48}
+                width={56}
+                height={56}
                 className="w-full h-full object-cover"
               />
             ) : (
               <div className="w-full h-full bg-muted/50 flex items-center justify-center">
-                <span className="text-white font-semibold text-lg">
+                <span className="text-white font-semibold text-xl">
                   {user.name.charAt(0).toUpperCase()}
                 </span>
               </div>

@@ -9,7 +9,6 @@ import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import clsx from 'clsx';
 import { Bell, Search } from 'lucide-react';
-import { Input } from '../input';
 import { SearchPopup } from '../search/search-popup';
 
 const navLinks = [

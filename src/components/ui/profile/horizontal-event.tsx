@@ -1,15 +1,18 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Calendar, Clock, MapPin, Play, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import UserAvatarGroup from "../eventcard/userAvatarGroup";
 import { formatEventDate, formatNumber, formatPriceRange } from "@/lib/utils";
 import { ProfileEventData } from "@/lib/types";
 
 interface HorizontalEventProps {
     event: ProfileEventData;
+    isPast?: boolean;
 }
 
-export default function HorizontalEvent({ event }: HorizontalEventProps) {
+export default function HorizontalEvent({ event, isPast = false }: HorizontalEventProps) {
     // Format the date and time from the ISO timestamp
     const startDate = new Date(event.start);
     const endDate = new Date(event.end);
@@ -29,7 +32,8 @@ export default function HorizontalEvent({ event }: HorizontalEventProps) {
     });
 
     return (
-        <div className="flex flex-row gap-4">
+        <Link href={`/events/${event.id}`} className="block group">
+            <div className="flex flex-row gap-4 cursor-pointer transition-opacity hover:opacity-75">
 
             {/* Event Image */}
             <div className="relative flex-shrink-0">
@@ -74,13 +78,16 @@ export default function HorizontalEvent({ event }: HorizontalEventProps) {
                     </span>
                 </div>
 
-                {/* Price as Badge - positioned in bottom right */}
-                <div className="absolute bottom-0 right-0">
-                    <Button variant="outline" size="sm">
-                    {formatPriceRange(25, 100, "USD")}
-                    </Button>
-                </div>
+                {/* Price - positioned in bottom right for active events only */}
+                {!isPast && (
+                    <div className="absolute bottom-0 right-0">
+                        <Button variant="outline" size="sm">
+                            {formatPriceRange(25, 100, "USD")}
+                        </Button>
+                    </div>
+                )}
             </div>
-        </div>
+            </div>
+        </Link>
     )
 }

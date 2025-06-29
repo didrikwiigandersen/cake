@@ -22,6 +22,9 @@ export default function EventPage({ eventData }: EventPageProps) {
     const startDate = new Date(eventData.start)
     const endDate = new Date(eventData.end)
     
+    // Check if event is past (end time has passed)
+    const isEventPast = new Date() > endDate
+    
     const formatDateAndTime = (date: Date) => {
         const dateString = date.toLocaleDateString('en-US', {
             weekday: 'long',
@@ -92,10 +95,17 @@ export default function EventPage({ eventData }: EventPageProps) {
             <div className="w-2/3 flex flex-col pl-12">
                 {/* Title and date*/}
                 <div className="flex flex-col gap-2">
-                    {/* Title */}
-                    <h1 className="scroll-m-20 text-4xl font-extrabold tracking-tight text-balance break-words">
-                        {eventData.title}
-                    </h1>
+                    {/* Title with Past badge */}
+                    <div className="flex items-center gap-3">
+                        <h1 className="scroll-m-20 text-4xl font-extrabold tracking-tight text-balance break-words">
+                            {eventData.title}
+                        </h1>
+                        {isEventPast && (
+                            <Badge variant="secondary" className="bg-gray-100 text-gray-600 text-sm px-3 py-1">
+                                Past Event
+                            </Badge>
+                        )}
+                    </div>
 
                     {/* Date and Time */}
                     <h4 className="scroll-m-20 text-xl tracking-tight">
@@ -158,8 +168,8 @@ export default function EventPage({ eventData }: EventPageProps) {
                 {/* Divider */}
                 <div className="border-t border-gray-200 mt-6"></div>
 
-                {/* Tickets Section - Only show if tickets exist */}
-                {displayTickets.length > 0 && (
+                {/* Tickets Section - Only show if tickets exist and event is not past */}
+                {displayTickets.length > 0 && !isEventPast && (
                     <>
                         <div className="mt-6 flex flex-col gap-6">
                             <h4 className="scroll-m-20 text-xl font-semibold tracking-tight">

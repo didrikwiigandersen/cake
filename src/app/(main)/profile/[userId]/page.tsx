@@ -212,9 +212,17 @@ export default function ProfilePage({ params }: { params: Promise<{ userId: stri
                         <>
                             {activeTab === "current" ? (
                                 activeEvents.length > 0 ? (
-                                    activeEvents.map((event) => (
-                                        <HorizontalEvent key={event.id} event={event} />
-                                    ))
+                                    activeEvents.map((event) => {
+                                        // Check if event is actually past (fallback check)
+                                        const isPast = new Date() > new Date(event.end);
+                                        return (
+                                            <HorizontalEvent 
+                                                key={event.id} 
+                                                event={event} 
+                                                isPast={isPast}
+                                            />
+                                        );
+                                    })
                                 ) : (
                                     <div className="text-center py-8 text-muted-foreground">
                                         No active events found
@@ -222,11 +230,18 @@ export default function ProfilePage({ params }: { params: Promise<{ userId: stri
                                 )
                             ) : (
                                 pastEvents.length > 0 ? (
-                                    pastEvents.map((event) => (
-                                        <div key={event.id} className="opacity-75">
-                                            <HorizontalEvent event={event} />
-                                        </div>
-                                    ))
+                                    pastEvents.map((event) => {
+                                        // Past events should always have isPast = true
+                                        const isPast = true;
+                                        return (
+                                            <div key={event.id} className="opacity-75">
+                                                <HorizontalEvent 
+                                                    event={event} 
+                                                    isPast={isPast}
+                                                />
+                                            </div>
+                                        );
+                                    })
                                 ) : (
                                     <div className="text-center py-8 text-muted-foreground">
                                         No past events found

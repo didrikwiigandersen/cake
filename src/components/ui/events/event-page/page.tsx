@@ -8,6 +8,7 @@ import { Badge } from '@/components/ui/badge'
 import VenueBox from './venue-box'
 import Ticket from './ticket'
 import { TicketForEventView } from '@/lib/types'
+import { Info } from 'lucide-react'
 
 // dummy data for ticket
 const ticketInfo: TicketForEventView = {
@@ -90,10 +91,20 @@ export default function EventPage() {
                     </p>
                 </div>
 
+                <div className="border-t border-gray-200 mt-6"></div>
+
                 {/* Tickets */}
                 <div className = "flex flex-col gap-6 mt-6">
                     <Ticket ticketInfo={ticketInfo} />
                     <Ticket ticketInfo={ticketInfo} />
+                </div>
+
+                {/* Ticket description */}
+                <div className="mt-4 mb-12 flex items-center gap-2 text-muted-foreground">
+                    <Info className="w-4 h-4" />
+                    <p className="leading-7 text-sm">
+                    You can get a refund if it is within 24-hours of purchasing the ticket and less than 24 hours before the event.
+                    </p>
                 </div>
             </div>
         </div>

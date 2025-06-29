@@ -9,6 +9,7 @@ import VenueBox from './venue-box'
 import Ticket from './ticket'
 import { TicketForEventView } from '@/lib/types'
 import { Info } from 'lucide-react'
+import Profile from './profile'
 
 // dummy data for ticket
 const ticketInfo: TicketForEventView = {
@@ -18,6 +19,11 @@ const ticketInfo: TicketForEventView = {
     currency: 'NOK'
 }
 
+const profileInfo = {
+    name: 'Ferreck Dawn',
+    profile_img: '/artist_placeholder.png',
+    type: 'Music Producer'
+}
 
 export default function EventPage() {
     return (
@@ -68,6 +74,12 @@ export default function EventPage() {
                     <Badge variant="secondary">Deep House</Badge>
                 </div>
 
+                <div className="mt-6 flex flex-col gap-6">
+                    <Ticket ticketInfo={ticketInfo} />
+                </div>
+
+                
+
                 {/* Divider */}
                 <div className="border-t border-gray-200 mt-6"></div>
 
@@ -89,6 +101,10 @@ export default function EventPage() {
                         The king, seeing how much happier his subjects were, realized the error of
                         his ways and repealed the joke tax.
                     </p>
+
+                    <Profile profileInfo={profileInfo}/>
+                    <Profile profileInfo={profileInfo}/>
+                    <Profile profileInfo={profileInfo}/>
                 </div>
 
                 <div className="border-t border-gray-200 mt-6"></div>

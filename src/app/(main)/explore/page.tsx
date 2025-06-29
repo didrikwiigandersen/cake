@@ -21,9 +21,7 @@ export default function ExplorePage() {
     return (
         <div className="space-y-6">
             <FeaturedCard />
-            <ExploreSearch />
             
-
             <div className="flex gap-6">
                 <LocationFilterCombobox />
                 <TypeFilterCombobox />
@@ -31,7 +29,7 @@ export default function ExplorePage() {
                 <DateFilterCombobox />
             </div>
 
-            <FilterButton />
+            {/* <FilterButton /> */}
 
             {/* Title Section */}
             <div className="pt-4">

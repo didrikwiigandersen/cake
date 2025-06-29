@@ -57,15 +57,27 @@ export default function EventPage() {
                 </div>
 
                 {/* Divider */}
-                <div className="border-t border-gray-200 mt-8"></div>
+                <div className="border-t border-gray-200 mt-6"></div>
 
                 {/* Venue box */}
-                <div className="mt-8">
+                <div className="mt-6">
                     <VenueBox />
                 </div>
 
                 {/* Divider */}
-                <div className="border-t border-gray-200 mt-8"></div>
+                <div className="border-t border-gray-200 mt-6"></div>
+
+                {/* Description */}
+                <div className="mt-6 flex flex-col gap-2">
+                    <h4 className="scroll-m-20 text-xl font-semibold tracking-tight">
+                        Description
+                    </h4>
+
+                    <p className="leading-7 text-muted-foreground">
+                        The king, seeing how much happier his subjects were, realized the error of
+                        his ways and repealed the joke tax.
+                    </p>
+                </div>
             </div>
         </div>
     )

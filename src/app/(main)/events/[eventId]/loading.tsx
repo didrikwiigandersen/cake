@@ -42,19 +42,40 @@ export default function Loading() {
 
                 {/* Ticket skeleton */}
                 <div className="mt-6 flex flex-col gap-6">
-                    <Card className="w-full flex flex-row">
-                        <div className="w-3/5">
-                            <CardHeader>
-                                <div className="h-6 bg-gray-200 animate-pulse rounded w-3/4"></div>
-                                <div className="h-4 bg-gray-200 animate-pulse rounded w-full mt-2"></div>
-                                <div className="h-4 bg-gray-200 animate-pulse rounded w-5/6 mt-1"></div>
-                            </CardHeader>
-                        </div>
-                        <div className="w-2/5 flex justify-around items-center">
-                            <div className="h-6 bg-gray-200 animate-pulse rounded w-16"></div>
-                            <div className="h-10 bg-gray-200 animate-pulse rounded w-24"></div>
-                        </div>
-                    </Card>
+                    <div className="h-7 bg-gray-200 animate-pulse rounded w-20"></div>
+                    {[...Array(2)].map((_, i) => (
+                        <Card key={i} className="w-full flex flex-row">
+                            <div className="w-3/5">
+                                <CardHeader>
+                                    <div className="h-6 bg-gray-200 animate-pulse rounded w-3/4"></div>
+                                    <div className="h-4 bg-gray-200 animate-pulse rounded w-full mt-2"></div>
+                                    <div className="h-4 bg-gray-200 animate-pulse rounded w-5/6 mt-1"></div>
+                                    
+                                    {/* Extended info skeleton */}
+                                    <div className="flex flex-col gap-2 mt-3">
+                                        <div className="flex items-center gap-2">
+                                            <div className="w-4 h-4 bg-gray-300 rounded"></div>
+                                            <div className="h-4 bg-gray-200 animate-pulse rounded w-32"></div>
+                                        </div>
+                                        <div className="flex items-center gap-2">
+                                            <div className="w-4 h-4 bg-gray-300 rounded"></div>
+                                            <div className="h-4 bg-gray-200 animate-pulse rounded w-28"></div>
+                                        </div>
+                                    </div>
+                                </CardHeader>
+                            </div>
+                            <div className="w-2/5 flex justify-around items-center">
+                                <div className="h-6 bg-gray-200 animate-pulse rounded w-16"></div>
+                                <div className="h-10 bg-gray-200 animate-pulse rounded w-24"></div>
+                            </div>
+                        </Card>
+                    ))}
+                    
+                    {/* Ticket description skeleton */}
+                    <div className="mt-4 flex items-center gap-2 text-muted-foreground">
+                        <Info className="w-4 h-4 text-gray-300" />
+                        <div className="h-4 bg-gray-200 animate-pulse rounded w-96"></div>
+                    </div>
                 </div>
 
                 {/* Divider */}
@@ -92,31 +113,6 @@ export default function Loading() {
                 </div>
 
                 <div className="border-t border-gray-200 mt-6"></div>
-
-                {/* Tickets skeleton */}
-                <div className="flex flex-col gap-6 mt-6">
-                    {[...Array(2)].map((_, i) => (
-                        <Card key={i} className="w-full flex flex-row">
-                            <div className="w-3/5">
-                                <CardHeader>
-                                    <div className="h-6 bg-gray-200 animate-pulse rounded w-3/4"></div>
-                                    <div className="h-4 bg-gray-200 animate-pulse rounded w-full mt-2"></div>
-                                    <div className="h-4 bg-gray-200 animate-pulse rounded w-5/6 mt-1"></div>
-                                </CardHeader>
-                            </div>
-                            <div className="w-2/5 flex justify-around items-center">
-                                <div className="h-6 bg-gray-200 animate-pulse rounded w-16"></div>
-                                <div className="h-10 bg-gray-200 animate-pulse rounded w-24"></div>
-                            </div>
-                        </Card>
-                    ))}
-                </div>
-
-                {/* Ticket description skeleton */}
-                <div className="mt-4 mb-12 flex items-center gap-2">
-                    <Info className="w-4 h-4 text-gray-300" />
-                    <div className="h-4 bg-gray-200 animate-pulse rounded w-96"></div>
-                </div>
             </div>
         </div>
     )

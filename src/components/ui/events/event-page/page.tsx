@@ -13,14 +13,6 @@ import { Info, Heart, Share } from 'lucide-react'
 import Profile from './profile'
 import { EventViewData } from '@/lib/event-view/actions'
 
-// dummy data for ticket - TODO: Replace with real ticket data
-const ticketInfo: TicketForEventView = {
-    title: 'General Admission',
-    description: 'Access to the main floor and bar areaAccess to the main floor and bar areaAccess to the main floor and bar area',
-    price: 299,
-    currency: 'NOK'
-}
-
 type EventPageProps = {
     eventData: EventViewData
 }
@@ -46,6 +38,18 @@ export default function EventPage({ eventData }: EventPageProps) {
         
         return `${dateString} at ${timeString}`
     }
+
+    // Convert database tickets to display format
+    const convertTicketsForDisplay = (tickets: EventViewData['tickets']): TicketForEventView[] => {
+        return tickets.map(ticket => ({
+            title: ticket.name,
+            description: ticket.description,
+            price: ticket.price,
+            currency: ticket.currency
+        }))
+    }
+
+    const displayTickets = convertTicketsForDisplay(eventData.tickets)
 
     return (
         <div className="container mx-auto px-4 mt-18 flex">
@@ -113,19 +117,12 @@ export default function EventPage({ eventData }: EventPageProps) {
                     <Badge variant="secondary">Deep House</Badge>
                 </div>
 
-                <div className="mt-6 flex flex-col gap-6">
-                    <Ticket ticketInfo={ticketInfo} />
-                </div>
-
                 {/* Divider */}
                 <div className="border-t border-gray-200 mt-6"></div>
-
-                
 
                 {/* Venue box - only show if venue exists */}
                 {eventData.venue && (
                     <>
-
                         {/* Venue box */}
                         <div className="mt-6">
                             <VenueBox venue={eventData.venue} />
@@ -154,21 +151,33 @@ export default function EventPage({ eventData }: EventPageProps) {
                     }}/>
                 </div>
 
+                {/* Divider */}
                 <div className="border-t border-gray-200 mt-6"></div>
 
-                {/* Tickets */}
-                <div className = "flex flex-col gap-6 mt-6">
-                    <Ticket ticketInfo={ticketInfo} />
-                    <Ticket ticketInfo={ticketInfo} />
-                </div>
+                {/* Tickets Section - Only show if tickets exist */}
+                {displayTickets.length > 0 && (
+                    <>
+                        <div className="mt-6 flex flex-col gap-6">
+                            <h4 className="scroll-m-20 text-xl font-semibold tracking-tight">
+                                Tickets
+                            </h4>
+                            {displayTickets.map((ticket, index) => (
+                                <Ticket 
+                                    key={index} 
+                                    ticketInfo={ticket}
+                                />
+                            ))}
+                        </div>
 
-                {/* Ticket description */}
-                <div className="mt-4 mb-12 flex items-center gap-2 text-muted-foreground">
-                    <Info className="w-4 h-4" />
-                    <p className="leading-7 text-sm">
-                    You can get a refund if it is within 24-hours of purchasing the ticket and less than 24 hours before the event.
-                    </p>
-                </div>
+                        {/* Ticket description */}
+                        <div className="mt-4 flex items-center gap-2 text-muted-foreground">
+                            <Info className="w-4 h-4" />
+                            <p className="leading-7 text-sm">
+                                You can get a refund if it is within 24-hours of purchasing the ticket and less than 24 hours before the event.
+                            </p>
+                        </div>
+                    </>
+                )}
             </div>
         </div>
     )

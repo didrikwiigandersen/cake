@@ -1,6 +1,7 @@
 'use server'
 
 import { createClient } from "@/utils/supabase/server"
+import { TicketFromDatabase } from "@/lib/types"
 
 export type EventViewData = {
     id: string
@@ -20,6 +21,7 @@ export type EventViewData = {
         name: string
         profile_img: string | null
     } | null
+    tickets: TicketFromDatabase[]
 }
 
 export async function getEvent(eventId: string): Promise<{ data: EventViewData | null, error: string | null }> {
@@ -71,6 +73,18 @@ export async function getEvent(eventId: string): Promise<{ data: EventViewData |
             }
         }
 
+        // Fetch tickets for this event
+        const { data: ticketsData, error: ticketsError } = await supabase
+            .from('tickets')
+            .select('id, event, name, description, price, currency, quantity, end_period, creator')
+            .eq('event', eventData.id)
+            .order('created_at', { ascending: true }) // Order by creation time
+
+        if (ticketsError) {
+            console.error('Error fetching tickets:', ticketsError)
+            // Don't return error for tickets, just set empty array
+        }
+
         // Transform the data to match our expected format
         const transformedData: EventViewData = {
             id: eventData.id,
@@ -89,7 +103,8 @@ export async function getEvent(eventId: string): Promise<{ data: EventViewData |
                 id: venueData.id,
                 name: venueData.name,
                 profile_img: venueData.profile_img
-            } : null
+            } : null,
+            tickets: ticketsData || []
         }
 
         return { data: transformedData, error: null }

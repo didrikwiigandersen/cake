@@ -116,6 +116,34 @@ export type TicketForEventView = {
   currency: string
 }
 
+/**
+ * Type for ticket creation in the create event form
+ */
+export type TicketType = {
+  id: string // temporary ID for frontend, will be replaced on server
+  name: string
+  description: string
+  price: number
+  currency: string
+  quantity: number
+  end_period: string // ISO timestamp when ticket sales end
+}
+
+/**
+ * Type for tickets from database - matches database schema
+ */
+export type TicketFromDatabase = {
+  id: string
+  event: string // foreign key to events table
+  name: string
+  description: string
+  price: number
+  currency: string
+  quantity: number
+  end_period: string // ISO timestamp when ticket sales end
+  creator: string // foreign key to profiles table
+}
+
 
 
 

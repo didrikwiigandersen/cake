@@ -2,7 +2,7 @@
 'use server'
 
 import { createClient } from "@/utils/supabase/server"
-import { EventData } from "../types"
+import { EventData, TicketType } from "../types"
 import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
 import { z } from "zod"
@@ -97,6 +97,41 @@ export async function createEvent(formData: FormData) {
             return { success: false, error: 'Only JPEG, PNG, WebP, and AVIF image files are allowed' }
         }
 
+        // Parse tickets from form data
+        let tickets: TicketType[] = [];
+        const ticketsData = formData.get('tickets') as string;
+        if (ticketsData) {
+            try {
+                tickets = JSON.parse(ticketsData);
+                
+                // Validate tickets
+                if (tickets.length > 5) {
+                    return { success: false, error: 'Maximum 5 ticket types allowed' }
+                }
+                
+                for (const ticket of tickets) {
+                    if (!ticket.name.trim()) {
+                        return { success: false, error: 'All tickets must have a title' }
+                    }
+                    if (!ticket.description.trim()) {
+                        return { success: false, error: 'All tickets must have a description' }
+                    }
+                    if (ticket.price <= 0) {
+                        return { success: false, error: 'All tickets must have a valid price' }
+                    }
+                    if (ticket.quantity <= 0) {
+                        return { success: false, error: 'All tickets must have a valid quantity' }
+                    }
+                    if (!ticket.end_period) {
+                        return { success: false, error: 'All tickets must have an end date for sales' }
+                    }
+                }
+            } catch (error) {
+                console.error('Error parsing tickets:', error);
+                return { success: false, error: 'Invalid ticket data' }
+            }
+        }
+
         // Combine date and time into timestampz format
         const startTimestamp = new Date(`${start_date}T${start_time}:00`).toISOString();
         const endTimestamp = new Date(`${end_date}T${end_time}:00`).toISOString();
@@ -179,10 +214,50 @@ export async function createEvent(formData: FormData) {
                 
                 return { success: false, error: 'Failed to save image URL. Please try again.' }
             }
+
+            // Create tickets if any are provided
+            if (tickets.length > 0) {
+                const ticketInserts = tickets.map(ticket => ({
+                    event: eventData.id,
+                    name: ticket.name,
+                    description: ticket.description,
+                    price: ticket.price,
+                    currency: ticket.currency,
+                    quantity: ticket.quantity,
+                    end_period: ticket.end_period,
+                    creator: user?.id
+                }));
+
+                const { error: ticketError } = await supabase
+                    .from('tickets')
+                    .insert(ticketInserts)
+
+                if (ticketError) {
+                    console.error('Error creating tickets:', ticketError)
+                    
+                    // Clean up: delete the uploaded image and event
+                    if (imageUrl) {
+                        const urlParts = imageUrl.split('/events/')
+                        if (urlParts.length > 1) {
+                            const filePath = urlParts[1]
+                            await supabase.storage.from('events').remove([filePath])
+                        }
+                    }
+                    
+                    await supabase
+                        .from('events')
+                        .delete()
+                        .eq('id', eventData.id)
+                    
+                    return { success: false, error: 'Failed to create tickets. Please try again.' }
+                }
+            }
         }
 
         revalidatePath('/events/create')
-        //redirect('/explore')
+        
+        // Return success before redirect to avoid redirect error logs
+        return { success: true }
     } catch (error) {
         if (error instanceof z.ZodError) {
             const errorMessage = error.errors.map(e => e.message).join(', ')

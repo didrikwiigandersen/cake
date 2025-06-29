@@ -5,6 +5,7 @@
 
 import Image from 'next/image'
 import { Badge } from '@/components/ui/badge'
+import VenueBox from './venue-box'
 
 export default function EventPage() {
     return (
@@ -54,6 +55,17 @@ export default function EventPage() {
                     <Badge variant="secondary">Progressive</Badge>
                     <Badge variant="secondary">Deep House</Badge>
                 </div>
+
+                {/* Divider */}
+                <div className="border-t border-gray-200 mt-8"></div>
+
+                {/* Venue box */}
+                <div className="mt-8">
+                    <VenueBox />
+                </div>
+
+                {/* Divider */}
+                <div className="border-t border-gray-200 mt-8"></div>
             </div>
         </div>
     )

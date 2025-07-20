@@ -18,6 +18,15 @@ export type User = {
 }
 
 /**
+ * NavbarUser type for displaying user info in navigation
+ * Contains minimal data needed for the navbar
+ */
+export type NavbarUser = {
+    name: string
+    profile_img: string | null
+}
+
+/**
  * UserSettingsProfile extends User and adds the following fields:
  * - email: string
  * - date_of_birth: string

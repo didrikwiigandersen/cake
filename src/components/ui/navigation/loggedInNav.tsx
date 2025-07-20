@@ -10,6 +10,7 @@ import { useState } from 'react';
 import clsx from 'clsx';
 import { Bell, Search } from 'lucide-react';
 import { SearchPopup } from '../search/search-popup';
+import { NavbarUser } from '@/lib/types';
 
 const navLinks = [
     { name: 'Explore', label: 'Explore', href: '/explore' },
@@ -17,7 +18,11 @@ const navLinks = [
     { name: 'Tickets', label: 'Tickets', href: '/tickets' },
 ];
 
-export default function LoggedINNav() {
+interface LoggedINNavProps {
+    user: NavbarUser | null;
+}
+
+export default function LoggedINNav({ user }: LoggedINNavProps) {
     const pathname = usePathname();
     const [searchOpen, setSearchOpen] = useState(false);
     
@@ -83,17 +88,23 @@ export default function LoggedINNav() {
                     >
                         <div className="flex items-center gap-2">
                             {/* Profile Image */}
-                            <div className="w-6 h-6 rounded-full overflow-hidden flex-shrink-0">
-                                <Image 
-                                    src="/artist_placeholder.png" 
-                                    alt="Profile picture" 
-                                    width={24} 
-                                    height={24} 
-                                    className="w-full h-full object-cover" 
-                                />
+                            <div className="w-6 h-6 rounded-full overflow-hidden flex-shrink-0 bg-white border border-gray-200">
+                                {user?.profile_img ? (
+                                    <Image 
+                                        src={user.profile_img} 
+                                        alt="Profile picture" 
+                                        width={24} 
+                                        height={24} 
+                                        className="w-full h-full object-cover" 
+                                    />
+                                ) : (
+                                    <div className="w-full h-full bg-white" />
+                                )}
                             </div>
                             {/* Profile Name */}
-                            <span className="text-sm text-zinc-900">Ferreck Dawn</span>
+                            <span className="text-sm text-zinc-900">
+                                {user?.name || 'User'}
+                            </span>
                         </div>
                     </Link>
                 </div>

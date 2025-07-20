@@ -9,7 +9,7 @@ import { Link2 } from "lucide-react";
 import HorizontalEvent from "@/components/ui/profile/horizontal-event";
 import { useState, useEffect } from "react";
 
-import { getProfileData, getActiveEvents, getPastEvents } from "@/lib/profile/actions";
+import { getProfileData, getActiveEvents, getPastEvents, getTotalEventCount } from "@/lib/profile/actions";
 import { formatUrlsForDisplay } from "@/utils/profile/user-profile";
 import { ProfileEventData } from "@/lib/types";
 
@@ -26,6 +26,7 @@ export default function ProfilePage({ params }: { params: Promise<{ userId: stri
     const [profileData, setProfileData] = useState<ProfileData | null>(null);
     const [activeEvents, setActiveEvents] = useState<ProfileEventData[]>([]);
     const [pastEvents, setPastEvents] = useState<ProfileEventData[]>([]);
+    const [totalEventCount, setTotalEventCount] = useState<number>(0);
     const [loading, setLoading] = useState(true);
     const [eventsLoading, setEventsLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
@@ -50,8 +51,9 @@ export default function ProfilePage({ params }: { params: Promise<{ userId: stri
                     setProfileData(result.data);
                 }
 
-                // Fetch active events
+                // Fetch active events and total event count
                 await fetchActiveEvents(currentUserId);
+                await fetchTotalEventCount(currentUserId);
                 
             } catch (err) {
                 setError('Failed to fetch profile data');
@@ -92,6 +94,19 @@ export default function ProfilePage({ params }: { params: Promise<{ userId: stri
             console.error('Failed to fetch past events:', error);
         } finally {
             setEventsLoading(false);
+        }
+    };
+
+    const fetchTotalEventCount = async (userId: string) => {
+        try {
+            const result = await getTotalEventCount(userId);
+            if (result.error) {
+                console.error('Error fetching total event count:', result.error);
+            } else {
+                setTotalEventCount(result.data);
+            }
+        } catch (error) {
+            console.error('Failed to fetch total event count:', error);
         }
     };
 
@@ -151,9 +166,9 @@ export default function ProfilePage({ params }: { params: Promise<{ userId: stri
                     </div>
                     <h3 className="text-gray-500 text-2xl">{profileData.type?.split(' ').map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()).join(' ')}</h3>
                     <div className="flex gap-4">
-                        <Label className="max-w-fit mt-2">31.1K Followers</Label>
-                        <Label className="max-w-fit mt-2">211.3K Attendees</Label>
-                        <Label className="max-w-fit mt-2">26 Events</Label>
+                        <Label className="max-w-fit mt-2">0 Followers</Label>
+                        <Label className="max-w-fit mt-2">0 Attendees</Label>
+                        <Label className="max-w-fit mt-2">{totalEventCount} Events</Label>
                     </div>
                     <div className="flex gap-4 mt-4 flex-wrap">
                         {profileData.urls && formatUrlsForDisplay(profileData.urls, 5).map((urlData, index) => (

@@ -264,3 +264,27 @@ export async function getPastEvents(userId: string, limit: number = 5, offset: n
         return { data: null, error: 'An unexpected error occurred' }
     }
 }
+
+/**
+ * Get total event count for a user (both active and past)
+ */
+export async function getTotalEventCount(userId: string) {
+    try {
+        const supabase = await createClient()
+
+        const { count, error } = await supabase
+            .from('events')
+            .select('*', { count: 'exact', head: true })
+            .eq('creator', userId)
+
+        if (error) {
+            console.error('Error fetching total event count:', error)
+            return { data: 0, error: error.message }
+        }
+
+        return { data: count || 0, error: null }
+    } catch (error) {
+        console.error('Unexpected error in getTotalEventCount:', error)
+        return { data: 0, error: 'An unexpected error occurred' }
+    }
+}

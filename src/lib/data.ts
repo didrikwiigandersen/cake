@@ -1,6 +1,6 @@
 /* Util file used to fetch data */
 
-import { UserSettingsProfile, NavbarUser, SimpleEventCard } from "@/lib/types";
+import { UserSettingsProfile, NavbarUser, SimpleEventCard, ActiveEventCard } from "@/lib/types";
 import { createClient } from "@/utils/supabase/server";
 import { getUserId } from "@/lib/auth";
 
@@ -177,6 +177,110 @@ export async function getExploreEvents(limit: number = 12): Promise<SimpleEventC
     } catch (error) {
         console.error('Database error in getExploreEvents:', error);
         throw error; // Re-throw the original error
+    }
+}
+
+/**
+ * Fetches active events created by the current user for the events overview page
+ * Includes hardcoded metrics (views, tickets_sold, revenue, messages) as requested
+ * 
+ * @returns {Promise<ActiveEventCard[]>} A promise that resolves to an array of active event cards
+ * @throws {Error} If the database query fails or user is not authenticated
+ */
+export async function getUserActiveEvents(): Promise<ActiveEventCard[]> {
+    try {
+        // Get the authenticated user ID
+        const userId = await getUserId();
+        
+        const supabase = await createClient();
+        
+        // Fetch events created by the user that haven't ended yet
+        const { data: events, error } = await supabase
+            .from('events')
+            .select('id, title, start, end, image_url')
+            .eq('creator', userId)
+            .gte('end', new Date().toISOString()) // Only events that haven't ended
+            .order('start', { ascending: true });
+
+        if (error) {
+            console.error('Error fetching user active events:', error);
+            throw new Error(`Failed to fetch active events: ${error.message}`);
+        }
+
+        if (!events || events.length === 0) {
+            return [];
+        }
+
+        // Transform the data with hardcoded metrics as requested
+        const transformedEvents: ActiveEventCard[] = events.map(event => ({
+            id: event.id,
+            title: event.title,
+            start: event.start,
+            end: event.end,
+            image_url: event.image_url,
+            views: 0,
+            tickets_sold: 0,
+            revenue: 0,
+            messages: 0
+        }));
+
+        return transformedEvents;
+        
+    } catch (error) {
+        console.error('Database error in getUserActiveEvents:', error);
+        throw error;
+    }
+}
+
+/**
+ * Fetches past events created by the current user for the events overview page
+ * Includes hardcoded metrics (views, tickets_sold, revenue, messages) as requested
+ * 
+ * @returns {Promise<ActiveEventCard[]>} A promise that resolves to an array of past event cards
+ * @throws {Error} If the database query fails or user is not authenticated
+ */
+export async function getUserPastEvents(): Promise<ActiveEventCard[]> {
+    try {
+        // Get the authenticated user ID
+        const userId = await getUserId();
+        
+        const supabase = await createClient();
+        
+        // Fetch events created by the user that have ended
+        const { data: events, error } = await supabase
+            .from('events')
+            .select('id, title, start, end, image_url')
+            .eq('creator', userId)
+            .lt('end', new Date().toISOString()) // Only events that have ended
+            .order('start', { ascending: false }); // Most recent first for past events
+
+        if (error) {
+            console.error('Error fetching user past events:', error);
+            throw new Error(`Failed to fetch past events: ${error.message}`);
+        }
+
+        if (!events || events.length === 0) {
+            return [];
+        }
+
+        // Transform the data with hardcoded metrics as requested
+        const transformedEvents: ActiveEventCard[] = events.map(event => ({
+            id: event.id,
+            title: event.title,
+            start: event.start,
+            end: event.end,
+            image_url: event.image_url,
+            views: 0,
+            tickets_sold: 0,
+            revenue: 0,
+            messages: 0
+        }));
+
+        return transformedEvents;
+        
+    } catch (error) {
+        console.error('Database error in getUserPastEvents:', error);
+        throw error;
     }
 }
 

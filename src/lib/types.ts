@@ -186,6 +186,21 @@ export type SimpleEventCard = {
     currency?: string
 }
 
+/**
+ * Type for active events displayed in the events overview with metrics
+ */
+export type ActiveEventCard = {
+    id: string
+    title: string
+    start: string // ISO timestamp
+    end: string // ISO timestamp
+    image_url: string | null
+    views: number
+    tickets_sold: number
+    revenue: number
+    messages: number
+}
+
 type eventCardProps = {
     imageUrl: string
     host: User

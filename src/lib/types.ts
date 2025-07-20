@@ -129,6 +129,13 @@ export type ProfileEventData = {
     end: string // ISO timestamp  
     image_url: string // Always present since events require images
     venue?: string // venue name if available
+    creator_id: string
+    creator_name: string
+    creator_profile_img: string | null
+    location: LocationData | null
+    price_min: number | null
+    price_max: number | null
+    currency?: string
 }
 
 /**

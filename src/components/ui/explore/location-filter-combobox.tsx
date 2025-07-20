@@ -58,7 +58,7 @@ export function LocationFilterCombobox() {
         <PopoverTrigger asChild>
           <Button variant="outline" className="min-w-[120px] justify-start">
             <MapPin className="mr-2 h-4 w-4 flex-shrink-0" />
-            <span className="whitespace-nowrap">{selectedLocation ? <>{selectedLocation.label}</> : <>Oslo</>}</span>
+            <span className="whitespace-nowrap">{selectedLocation ? <>{selectedLocation.label}</> : <>Norway</>}</span>
           </Button>
         </PopoverTrigger>
         <PopoverContent className="p-0" side="right" align="start">

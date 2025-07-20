@@ -11,7 +11,7 @@ export default async function ExplorePage() {
     const events = await getExploreEvents(12) // Fetch 12 events
 
     return (
-        <div className="space-y-6">
+        <div className="space-y-8">
             <FeaturedCard />
             
             <div className="flex gap-6">
@@ -27,7 +27,7 @@ export default async function ExplorePage() {
             <div className="pt-4">
                 <h2 className="text-3xl font-medium text-foreground">
                     Popular Events{" "}
-                    <span className="font-normal text-muted-foreground">in Oslo</span>
+                    <span className="font-normal text-muted-foreground">in Norway</span>
                 </h2>
             </div>
 

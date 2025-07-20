@@ -5,67 +5,15 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { CalendarCheck, History, UserPlus, Coins, Info, ChevronDown, ChevronRight, Plus, FileText } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { ActiveEventCard } from "@/lib/types";
 
 interface MainVerticalNavProps {
     className?: string;
 }
-
-// Dummy event data
-const dummyEvents = {
-  active: [
-    { id: 1, title: "Tech Conference 2024", slug: "tech-conference-2024" },
-    { id: 2, title: "Product Launch Event", slug: "product-launch-event" },
-    { id: 3, title: "Team Building Retreat", slug: "team-building-retreat" },
-    { id: 4, title: "AI Summit San Francisco", slug: "ai-summit-san-francisco" },
-    { id: 5, title: "DevOps Workshop Series", slug: "devops-workshop-series" },
-    { id: 6, title: "Startup Pitch Competition", slug: "startup-pitch-competition" },
-    { id: 7, title: "Blockchain Developer Meetup", slug: "blockchain-developer-meetup" },
-    { id: 8, title: "UX/UI Design Bootcamp", slug: "ux-ui-design-bootcamp" },
-    { id: 9, title: "Cloud Security Conference", slug: "cloud-security-conference" },
-    { id: 10, title: "Mobile App Development Workshop", slug: "mobile-app-development-workshop" },
-    { id: 11, title: "Data Science Symposium", slug: "data-science-symposium" },
-    { id: 12, title: "Machine Learning Expo", slug: "machine-learning-expo" },
-    { id: 13, title: "Cybersecurity Awareness Training", slug: "cybersecurity-awareness-training" },
-    { id: 14, title: "React Advanced Patterns Workshop", slug: "react-advanced-patterns-workshop" },
-    { id: 15, title: "Python for Data Analytics", slug: "python-for-data-analytics" },
-  ],
-  past: [
-    { id: 16, title: "Annual Company Meeting 2023", slug: "annual-company-meeting-2023" },
-    { id: 17, title: "Holiday Party 2023", slug: "holiday-party-2023" },
-    { id: 18, title: "Q3 Review Session", slug: "q3-review-session" },
-    { id: 19, title: "Summer Team Outing", slug: "summer-team-outing" },
-    { id: 20, title: "Client Appreciation Dinner", slug: "client-appreciation-dinner" },
-    { id: 21, title: "Q2 Sales Conference", slug: "q2-sales-conference" },
-    { id: 22, title: "Employee Recognition Awards", slug: "employee-recognition-awards" },
-    { id: 23, title: "Spring Training Workshop", slug: "spring-training-workshop" },
-    { id: 24, title: "Innovation Hackathon", slug: "innovation-hackathon" },
-    { id: 25, title: "Leadership Development Program", slug: "leadership-development-program" },
-    { id: 26, title: "Q1 Financial Review", slug: "q1-financial-review" },
-    { id: 27, title: "New Employee Orientation", slug: "new-employee-orientation" },
-    { id: 28, title: "Product Roadmap Discussion", slug: "product-roadmap-discussion" },
-    { id: 29, title: "Customer Feedback Session", slug: "customer-feedback-session" },
-    { id: 30, title: "Technology Stack Review", slug: "technology-stack-review" },
-    { id: 31, title: "Marketing Campaign Launch", slug: "marketing-campaign-launch" },
-    { id: 32, title: "Budget Planning Meeting", slug: "budget-planning-meeting" },
-    { id: 33, title: "Vendor Partnership Summit", slug: "vendor-partnership-summit" },
-    { id: 34, title: "Code Review Best Practices", slug: "code-review-best-practices" },
-    { id: 35, title: "Agile Methodology Training", slug: "agile-methodology-training" },
-    { id: 36, title: "Database Optimization Workshop", slug: "database-optimization-workshop" },
-    { id: 37, title: "API Design Guidelines Meeting", slug: "api-design-guidelines-meeting" },
-    { id: 38, title: "Performance Testing Session", slug: "performance-testing-session" },
-    { id: 39, title: "Security Audit Review", slug: "security-audit-review" },
-    { id: 40, title: "User Experience Research", slug: "user-experience-research" },
-    { id: 41, title: "Competitive Analysis Meeting", slug: "competitive-analysis-meeting" },
-    { id: 42, title: "Infrastructure Planning", slug: "infrastructure-planning" },
-    { id: 43, title: "Quality Assurance Training", slug: "quality-assurance-training" },
-    { id: 44, title: "Cross-team Collaboration Workshop", slug: "cross-team-collaboration-workshop" },
-    { id: 45, title: "Documentation Standards Review", slug: "documentation-standards-review" },
-  ],
-};
 
 export default function MainVerticalNav({ className }: MainVerticalNavProps) {
     const pathname = usePathname();
@@ -77,11 +25,47 @@ export default function MainVerticalNav({ className }: MainVerticalNavProps) {
       past: false,
     });
 
+    const [activeEvents, setActiveEvents] = useState<ActiveEventCard[]>([]);
+    const [pastEvents, setPastEvents] = useState<ActiveEventCard[]>([]);
+    const [loading, setLoading] = useState(true);
+
+    // Fetch events when component mounts
+    useEffect(() => {
+        const fetchEvents = async () => {
+            try {
+                const [activeResponse, pastResponse] = await Promise.all([
+                    fetch('/api/events/active'),
+                    fetch('/api/events/past')
+                ]);
+                
+                if (activeResponse.ok) {
+                    const activeData = await activeResponse.json();
+                    setActiveEvents(activeData);
+                }
+                
+                if (pastResponse.ok) {
+                    const pastData = await pastResponse.json();
+                    setPastEvents(pastData);
+                }
+            } catch (error) {
+                console.error('Error fetching events:', error);
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchEvents();
+    }, []);
+
     const toggleSection = (section: keyof typeof expandedSections) => {
-      setExpandedSections(prev => ({
-        ...prev,
-        [section]: !prev[section]
-      }));
+        // Don't toggle if there are no events for that section
+        if (section === 'active' && activeEvents.length === 0) return;
+        if (section === 'past' && pastEvents.length === 0) return;
+        
+        setExpandedSections(prev => ({
+            ...prev,
+            [section]: !prev[section]
+        }));
     };
 
     const isCurrentPage = (path: string) => pathname === path;
@@ -106,26 +90,32 @@ export default function MainVerticalNav({ className }: MainVerticalNavProps) {
                       <div className="flex items-center gap-2">
                         <CalendarCheck className="w-4 h-4" />
                         <p className="text-sm text-foreground">Active</p>
+                        {activeEvents.length > 0 && (
+                          <span className="text-xs text-muted-foreground">({activeEvents.length})</span>
+                        )}
                       </div>
                     </Link>
-                    <button
-                      onClick={() => toggleSection('active')}
-                      className="p-2 hover:bg-muted/50 rounded-r-lg transition-colors"
-                    >
-                      {expandedSections.active ? 
-                        <ChevronDown className="w-4 h-4" /> : 
-                        <ChevronRight className="w-4 h-4" />
-                      }
-                    </button>
+                    {/* Only show dropdown arrow if there are active events */}
+                    {activeEvents.length > 0 && (
+                      <button
+                        onClick={() => toggleSection('active')}
+                        className="p-2 hover:bg-muted/50 rounded-r-lg transition-colors"
+                      >
+                        {expandedSections.active ? 
+                          <ChevronDown className="w-4 h-4" /> : 
+                          <ChevronRight className="w-4 h-4" />
+                        }
+                      </button>
+                    )}
                   </div>
                   
                   {/* Active events dropdown */}
-                  {expandedSections.active && (
+                  {expandedSections.active && activeEvents.length > 0 && (
                     <div className="ml-6 mt-1 space-y-1">
-                      {dummyEvents.active.map((event) => (
+                      {activeEvents.map((event) => (
                         <Link
                           key={event.id}
-                          href={`/events/active/${event.slug}`}
+                          href={`/events/${event.id}/finance`}
                           className="block px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-muted/50 rounded transition-colors"
                         >
                           {event.title}
@@ -147,26 +137,32 @@ export default function MainVerticalNav({ className }: MainVerticalNavProps) {
                       <div className="flex items-center gap-2">
                         <History className="w-4 h-4" />
                         <p className="text-sm text-foreground">Past</p>
+                        {pastEvents.length > 0 && (
+                          <span className="text-xs text-muted-foreground">({pastEvents.length})</span>
+                        )}
                       </div>
                     </Link>
-                    <button
-                      onClick={() => toggleSection('past')}
-                      className="p-2 hover:bg-muted/50 rounded-r-lg transition-colors"
-                    >
-                      {expandedSections.past ? 
-                        <ChevronDown className="w-4 h-4" /> : 
-                        <ChevronRight className="w-4 h-4" />
-                      }
-                    </button>
+                    {/* Only show dropdown arrow if there are past events */}
+                    {pastEvents.length > 0 && (
+                      <button
+                        onClick={() => toggleSection('past')}
+                        className="p-2 hover:bg-muted/50 rounded-r-lg transition-colors"
+                      >
+                        {expandedSections.past ? 
+                          <ChevronDown className="w-4 h-4" /> : 
+                          <ChevronRight className="w-4 h-4" />
+                        }
+                      </button>
+                    )}
                   </div>
                   
                   {/* Past events dropdown */}
-                  {expandedSections.past && (
+                  {expandedSections.past && pastEvents.length > 0 && (
                     <div className="ml-6 mt-1 space-y-1">
-                      {dummyEvents.past.map((event) => (
+                      {pastEvents.map((event) => (
                         <Link
                           key={event.id}
-                          href={`/events/past/${event.slug}`}
+                          href={`/events/${event.id}/finance`}
                           className="block px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-muted/50 rounded transition-colors"
                         >
                           {event.title}

@@ -3,10 +3,10 @@
 'use client'
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { User, Settings, CreditCard, Bell, Shield, LogOut } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { createClient } from "@/utils/supabase/client";
+import { logout } from "@/app/(auth)/login/actions";
 
 interface VerticalNavProps {
     className?: string;
@@ -14,18 +14,10 @@ interface VerticalNavProps {
 
 export default function VerticalNav({ className }: VerticalNavProps) {
     const pathname = usePathname();
-    const router = useRouter();
-    const supabase = createClient();
 
-    // Sign out function
+    // Sign out function using server action
     async function signOut() {
-      const { error } = await supabase.auth.signOut();
-      if (error) {
-        console.error('Error signing out:', error);
-      } else {
-        // Redirect to home page after successful logout
-        router.push('/');
-      }
+      await logout();
     }
 
     return (

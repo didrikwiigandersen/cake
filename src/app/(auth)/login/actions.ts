@@ -22,6 +22,20 @@ export async function login(formData: FormData) {
   }
 
   revalidatePath('/', 'layout')
+  redirect('/explore')
+}
+
+export async function logout() {
+  const supabase = await createClient()
+  
+  const { error } = await supabase.auth.signOut()
+  
+  if (error) {
+    console.error('Error signing out:', error)
+    return { success: false, error: error.message }
+  }
+  
+  revalidatePath('/', 'layout')
   redirect('/')
 }
 

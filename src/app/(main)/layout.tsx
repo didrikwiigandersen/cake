@@ -1,6 +1,5 @@
 // Importing components
 import LoggedOutNav from "@/components/ui/navigation/loggedOutNav";
-import LoggedINNav from "@/components/ui/navigation/loggedInNav";
 import { Toaster } from "sonner";
 
 export default function MainLayout({
@@ -10,7 +9,7 @@ export default function MainLayout({
 }) {
   return (
     <div className="grid grid-rows-[1fr_18fr] h-screen">
-      <LoggedINNav />
+      <LoggedOutNav />
       <div className="relative overflow-auto">
         {children}
       </div>

@@ -169,13 +169,22 @@ export type TicketFromDatabase = {
   creator: string // foreign key to profiles table
 }
 
-
-
-
-
-
-
-
+/**
+ * Simplified type for event card on explore page
+ */
+export type SimpleEventCard = {
+    id: string
+    image_url: string
+    title: string
+    start: string // ISO timestamp
+    creator_id: string
+    creator_name: string
+    creator_profile_img: string | null
+    location: LocationData | null
+    price_min: number | null
+    price_max: number | null
+    currency?: string
+}
 
 type eventCardProps = {
     imageUrl: string

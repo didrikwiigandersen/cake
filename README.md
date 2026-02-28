@@ -1,7 +1,5 @@
 # Cake
 
-![Cake Landing Page](./public/image_for_readme.png)
-
 **Cake**  is a unified event platform that revolutionizes how people create, discover, and participate in events.
 
 ## The Problem
